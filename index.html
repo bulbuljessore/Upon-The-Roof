@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="crossorigin" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#F7F6F1;color:#202020;font-family:'Hanken Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-wrap:pretty}
+a{color:#202020;text-decoration:none}
+a:hover{color:#8FA412}
+button,input,textarea,select{font-family:inherit}
+button{cursor:pointer}
+::selection{background:#C1D72E;color:#202020}
+::placeholder{color:#A9AAA2}
+@keyframes utrScrollUp{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@keyframes utrPulse{0%,100%{box-shadow:0 24px 60px rgba(20,21,20,.18)}50%{box-shadow:0 24px 60px rgba(193,215,46,.55)}}
+</style>
+</helmet>
+
+<div style="width:100%;overflow-x:hidden">
+
+<header data-utr-header="1" style="position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(247,246,241,.88);backdrop-filter:blur(14px);border-bottom:1px solid #E7E5DC;transition:box-shadow .25s ease,background .25s ease">
+  <div style="max-width:1240px;margin:0 auto;padding:14px 28px;min-height:80px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px">
+    <a href="#top" style="display:flex;align-items:center;flex:0 0 auto">
+      <img src="uploads/logo.png" alt="Upon The Roof — complete roof plumbing solutions" style="height:38px;width:auto;display:block" />
+    </a>
+    <nav style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px">
+      <a href="#services" style="font:600 14px/1 'Archivo',sans-serif;letter-spacing:.01em;white-space:nowrap;transition:color .16s" style-hover="color:#8FA412">Services</a>
+      <a href="#why" style="font:600 14px/1 'Archivo',sans-serif;letter-spacing:.01em;white-space:nowrap;transition:color .16s" style-hover="color:#8FA412">Why us</a>
+      <a href="#process" style="font:600 14px/1 'Archivo',sans-serif;letter-spacing:.01em;white-space:nowrap;transition:color .16s" style-hover="color:#8FA412">How it works</a>
+      <a href="#reviews" style="font:600 14px/1 'Archivo',sans-serif;letter-spacing:.01em;white-space:nowrap;transition:color .16s" style-hover="color:#8FA412">Reviews</a>
+      <a href="#faq" style="font:600 14px/1 'Archivo',sans-serif;letter-spacing:.01em;white-space:nowrap;transition:color .16s" style-hover="color:#8FA412">FAQs</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:14px;flex:0 0 auto">
+      <a href="{{ telHref }}" style="display:flex;flex-direction:column;gap:2px;padding:6px 4px">
+        <span style="font:500 10px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#8A8B84">Call the crew</span>
+        <span style="font:800 16px/1 'Archivo',sans-serif;color:#202020">{{ phone }}</span>
+      </a>
+      <button type="button" onClick="{{ goBook }}" data-magnet="1" style="display:inline-flex;align-items:center;gap:9px;background:#C1D72E;color:#1A1B18;border:none;border-radius:999px;padding:14px 22px;font:800 14px/1 'Archivo',sans-serif;white-space:nowrap;box-shadow:0 8px 18px rgba(193,215,46,.3);transition:transform .18s cubic-bezier(.2,.7,.3,1),box-shadow .18s ease,background .18s ease" style-hover="transform:translateY(-2px);box-shadow:0 14px 28px rgba(193,215,46,.42);background:#CBE23A">Book an inspection
+        <span style="font:700 15px/1 'Archivo',sans-serif">&#8594;</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section id="top" style="position:relative;background:#16181A;color:#FFFFFF;padding:196px 28px 96px;overflow:hidden">
+  <img src="img/hero-bg.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 78%" />
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,#16181A 0%,rgba(22,24,26,.96) 34%,rgba(22,24,26,.78) 56%,rgba(22,24,26,.42) 80%,rgba(22,24,26,.3) 100%)"></div>
+  <div style="position:absolute;top:-140px;right:-120px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(193,215,46,.22) 0%,rgba(193,215,46,0) 68%)"></div>
+  <div style="position:relative;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:56px;align-items:start">
+
+    <div data-hero="1">
+      <div style="display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(193,215,46,.45);background:rgba(193,215,46,.1);border-radius:999px;padding:8px 15px;margin-bottom:26px">
+        <span style="width:7px;height:7px;border-radius:50%;background:#C1D72E;display:block"></span>
+        <span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;text-transform:uppercase;color:#D8E88A">Licensed roof plumbers · Perth metro</span>
+      </div>
+      <h1 style="margin:0 0 22px;font:900 clamp(44px,5.4vw,72px)/0.98 'Archivo',sans-serif;letter-spacing:-.03em">Your roof, done<br />properly the<br /><span style="color:#C1D72E">first time.</span></h1>
+      <p style="margin:0 0 30px;max-width:530px;font:400 19px/1.6 'Hanken Grotesk',sans-serif;color:rgba(255,255,255,.72)">Restorations, leak repairs, re-roofs and gutter work across the Perth metro. You get a written price that doesn't move once we start, a licensed roof plumber on site, and photos of the work so you can see what actually happened up there.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;margin-bottom:38px">
+        <button type="button" onClick="{{ goBook }}" data-magnet="1" style="display:inline-flex;align-items:center;gap:10px;background:#C1D72E;color:#1A1B18;border:none;border-radius:999px;padding:18px 28px;font:800 16px/1 'Archivo',sans-serif;box-shadow:0 12px 30px rgba(193,215,46,.28);transition:transform .18s cubic-bezier(.2,.7,.3,1),box-shadow .18s ease,background .18s ease" style-hover="transform:translateY(-2px);box-shadow:0 18px 40px rgba(193,215,46,.45);background:#CBE23A">Book a free roof inspection
+          <span style="font:700 17px/1 'Archivo',sans-serif">&#8594;</span>
+        </button>
+        <a href="{{ telHref }}" style="display:inline-flex;align-items:center;gap:11px;border:1px solid rgba(255,255,255,.26);color:#FFFFFF;border-radius:999px;padding:18px 26px;font:700 16px/1 'Archivo',sans-serif;transition:background .18s ease,border-color .18s ease,transform .18s ease" style-hover="background:rgba(255,255,255,.09);border-color:rgba(193,215,46,.6);transform:translateY(-2px);color:#FFFFFF">
+          <span style="font:700 15px/1 'Archivo',sans-serif;color:#C1D72E">&#9742;</span>{{ phone }}
+        </a>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:14px 20px;padding-top:26px;border-top:1px solid rgba(255,255,255,.12)">
+        <div style="display:flex;flex-direction:column;gap:5px">
+          <span style="font:800 15px/1 'Archivo',sans-serif;color:#C1D72E">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <span style="font:400 13px/1.35 'Hanken Grotesk',sans-serif;color:rgba(255,255,255,.62)">4.4 from 58 Google reviews</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:5px;padding-left:20px;border-left:1px solid rgba(255,255,255,.12)">
+          <span style="font:800 15px/1.2 'Archivo',sans-serif;white-space:nowrap">Fully licensed &amp; insured</span>
+          <span style="font:400 13px/1.35 'Hanken Grotesk',sans-serif;color:rgba(255,255,255,.62)">$20m public liability</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:5px;padding-left:20px;border-left:1px solid rgba(255,255,255,.12)">
+          <span style="font:800 15px/1.2 'Archivo',sans-serif">10-year warranty</span>
+          <span style="font:400 13px/1.35 'Hanken Grotesk',sans-serif;color:rgba(255,255,255,.62)">On workmanship, in writing</span>
+        </div>
+      </div>
+    </div>
+
+    <div data-heroside="1" style="border-radius:22px;box-shadow:0 24px 60px rgba(20,21,20,.28)">
+      <dc-import name="BookingForm" phone="{{ phone }}" hint-size="100%,560px"></dc-import>
+    </div>
+  </div>
+</section>
+
+<section style="background:#202020;color:rgba(255,255,255,.8);padding:22px 32px;border-top:1px solid rgba(255,255,255,.08)">
+  <div style="max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px">
+    <span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45)">Trusted across Perth since 2011</span>
+    <div style="display:flex;flex-wrap:wrap;gap:28px">
+      <span style="font:600 14px/1 'Archivo',sans-serif">Colorbond &amp; tile specialists</span>
+      <span style="font:600 14px/1 'Archivo',sans-serif">Licence PL 8842</span>
+      <span style="font:600 14px/1 'Archivo',sans-serif">Insurance work welcome</span>
+      <span style="font:600 14px/1 'Archivo',sans-serif">Seniors' discount</span>
+    </div>
+  </div>
+</section>
+
+<section id="services" style="padding:110px 32px">
+  <div style="max-width:1240px;margin:0 auto">
+    <div data-reveal="1" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:52px">
+      <div style="max-width:640px">
+        <span style="display:block;font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#8FA412;margin-bottom:16px">What we do</span>
+        <h2 style="margin:0 0 16px;font:800 clamp(34px,4vw,50px)/1.06 'Archivo',sans-serif;letter-spacing:-.03em">Complete roof plumbing, start to finish</h2>
+        <p style="margin:0;font:400 18px/1.6 'Hanken Grotesk',sans-serif;color:#63645E">The same crew handles the lot, so you're not chasing subbies or waiting a fortnight for someone to come back with the right part.</p>
+      </div>
+      <button type="button" onClick="{{ goBook }}" style="display:inline-flex;align-items:center;gap:9px;background:transparent;border:1px solid #202020;border-radius:999px;padding:15px 24px;font:700 15px/1 'Archivo',sans-serif;transition:background .18s ease,color .18s ease,transform .18s ease" style-hover="background:#202020;color:#FFFFFF;transform:translateY(-2px)">Get a fixed quote
+        <span style="font:700 16px/1 'Archivo',sans-serif">&#8594;</span>
+      </button>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:22px">
+      <article data-reveal="1" style="background:#FFFFFF;border:1px solid #E7E5DC;border-radius:18px;overflow:hidden;transition:transform .22s cubic-bezier(.2,.7,.3,1),box-shadow .22s ease,border-color .22s ease" style-hover="transform:translateY(-5px);box-shadow:0 22px 44px rgba(32,32,32,.1);border-color:#C1D72E">
+        <div style="aspect-ratio:16/10;overflow:hidden;background:#E9E7DE">
+          <img src="img/p01.png" alt="Charcoal-coated tile roof after restoration on a Perth brick home" style="display:block;width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.2,.7,.3,1)" style-hover="transform:scale(1.06)" />
+        </div>
+        <div style="padding:24px">
+          <h3 style="margin:0 0 10px;font:800 21px/1.2 'Archivo',sans-serif;letter-spacing:-.02em">Roof restoration</h3>
+          <p style="margin:0 0 16px;font:400 15px/1.6 'Hanken Grotesk',sans-serif;color:#63645E">We clean the roof down, replace broken tiles, re-bed and re-point the ridge caps with flexible compound, then roll on three coats of membrane in the colour you pick.</p>
+          <span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#8FA412">4–6 days on site</span>
+        </div>
+      </article>
+      <article data-reveal="1" style="background:#FFFFFF;border:1px solid #E7E5DC;border-radius:18px;overflow:hidden;transition:transform .22s cubic-bezier(.2,.7,.3,1),box-shadow .22s ease,border-color .22s ease" style-hover="transform:translateY(-5px);box-shadow:0 22px 44px rgba(32,32,32,.1);border-color:#C1D72E">
+        <div style="aspect-ratio:16/10;overflow:hidden;background:#E9E7DE">
+          <img src="img/p02.png" alt="Roof plumber hose-testing a rusted valley to trace a leak" style="display:block;width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.2,.7,.3,1)" style-hover="transform:scale(1.06)" />
+        </div>
+        <div style="padding:24px">
+          <h3 style="margin:0 0 10px;font:800 21px/1.2 'Archivo',sans-serif;letter-spacing:-.02em">Leak detection &amp; repair</h3>
+          <p style="margin:0 0 16px;font:400 15px/1.6 'Hanken Grotesk',sans-serif;color:#63645E">We hose-test the roof to find where the water is really getting in, fix the cause rather than the stain, and send photos of the repair. Most leaks are sorted in one visit.</p>
+          <span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#8FA412">Same-day callouts</span>
+        </div>
+      </article>
+      <article data-reveal="1" style="background:#FFFFFF;border:1px solid #E7E5DC;border-radius:18px;overflow:hidden;transition:transform .22s cubic-bezier(.2,.7,.3,1),box-shadow .22s ease,border-color .22s ease" style-hover="transform:translateY(-5px);box-shadow:0 22px 44px rgba(32,32,32,.1);border-color:#C1D72E">
+        <div style="aspect-ratio:16/10;overflow:hidden;background:#E9E7DE">
+          <img src="img/p03.png" alt="Re-roof underway with battens and sarking exposed and new Colorbond sheets going on" style="display:block;width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.2,.7,.3,1)" style-hover="transform:scale(1.06)" />
+        </div>
+        <div style="padding:24px">
+          <h3 style="margin:0 0 10px;font:800 21px/1.2 'Archivo',sans-serif;letter-spacing:-.02em">Re-roofing</h3>
+          <p style="margin:0 0 16px;font:400 15px/1.6 'Hanken Grotesk',sans-serif;color:#63645E">Tile to Colorbond conversions and full replacements, including sarking, battens and insulation. The house is watertight every night of the job.</p>
+          <span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#8FA412">Fixed written price</span>
+        </div>
+      </article>
+      <article data-reveal="1" style="background:#FFFFFF;border:1px solid #E7E5DC;border-radius:18px;overflow:hidden;transition:transform .22s cubic-bezier(.2,.7,.3,1),box-shadow .22s ease,border-color .22s ease" style-hover="transform:translateY(-5px);box-shadow:0 22px 44px rgba(32,32,32,.1);border-color:#C1D72E">
+        <div style="aspect-ratio:16/10;overflow:hidden;background:#E9E7DE">
+          <img src="img/p04.png" alt="Newly installed Colorbond gutter and downpipe on a suburban home" style="display:block;width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.2,.7,.3,1)" style-hover="transform:scale(1.06)" />
+        </div>
+        <div style="padding:24px">
+          <h3 style="margin:0 0 10px;font:800 21px/1.2 'Archivo',sans-serif;letter-spacing:-.02em">Gutters &amp; downpipes</h3>
+          <p style="margin:0 0 16px;font:400 15px/1.6 'Hanken Grotesk',sans-serif;color:#63645E">We replace rusted-out gutters, re-run downpipes to drainage, and fit leaf guard where the trees make it worth the money.</p>
+          <span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#8FA412">1–2 days on site</span>
+        </div>
+      </article>
+      <article data-reveal="1" style="background:#FFFFFF;border:1px solid #E7E5DC;border-radius:18px;overflow:hidden;transition:transform .22s cubic-bezier(.2,.7,.3,1),box-shadow .22s ease,border-color .22s ease" style-hover="transform:translateY(-5px);box-shadow:0 22px 44px rgba(32,32,32,.1);border-color:#C1D72E">
+        <div style="aspect-ratio:16/10;overflow:hidden;background:#E9E7DE">
+          <img src="img/p05.png" alt="New lead flashing dressed around a brick chimney beside a whirlybird" style="display:block;width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.2,.7,.3,1)" style-hover="transform:scale(1.06)" />
+        </div>
+        <div style="padding:24px">
+          <h3 style="margin:0 0 10px;font:800 21px/1.2 'Archivo',sans-serif;letter-spacing:-.02em">Roof plumbing</h3>
+          <p style="margin:0 0 16px;font:400 15px/1.6 'Hanken Grotesk',sans-serif;color:#63645E">Flashings, valley irons, box gutters, whirlybirds and skylights. These are the details that decide whether a roof holds up in a Perth storm.</p>
+          <span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#8FA412">Licensed roof plumbers</span>
+        </div>
+      </article>
+      <article data-reveal="1" style="background:#202020;color:#FFFFFF;border:1px solid #202020;border-radius:18px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;transition:transform .22s cubic-bezier(.2,.7,.3,1),box-shadow .22s ease" style-hover="transform:translateY(-5px);box-shadow:0 22px 44px rgba(32,32,32,.22)">
+        <div>
+          <h3 style="margin:0 0 12px;font:800 24px/1.15 'Archivo',sans-serif;letter-spacing:-.02em">Storm damage or insurance job?</h3>
+          <p style="margin:0;font:400 15px/1.6 'Hanken Grotesk',sans-serif;color:rgba(255,255,255,.72)">We make the roof safe the same day, photograph the damage the way assessors want it, and talk to your insurer directly if you'd rather not.</p>
+        </div>
+        <a href="{{ telHref }}" style="display:inline-flex;align-items:center;gap:10px;align-self:flex-start;background:#C1D72E;color:#1A1B18;border-radius:999px;padding:15px 22px;font:800 15px/1 'Archivo',sans-serif;transition:transform .18s ease,background .18s ease" style-hover="transform:translateY(-2px);background:#CBE23A;color:#1A1B18">
+          <span>&#9742;</span>Ring us now
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="why" style="background:#FFFFFF;border-top:1px solid #E7E5DC;border-bottom:1px solid #E7E5DC;padding:110px 32px">
+  <div style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:60px;align-items:center">
+    <div data-reveal="1">
+      <span style="display:block;font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#8FA412;margin-bottom:16px">Why Upon The Roof</span>
+      <h2 style="margin:0 0 20px;font:800 clamp(32px,3.7vw,46px)/1.07 'Archivo',sans-serif;letter-spacing:-.03em">The quote you're given is the price you pay</h2>
+      <p style="margin:0 0 18px;font:400 17px/1.65 'Hanken Grotesk',sans-serif;color:#63645E">Every job starts with a proper look at the roof and the ceiling space, camera in hand. You get a written scope, a fixed price and a start date. If we find something extra once we're up there, you hear about it before we touch it.</p>
+      <div style="display:grid;gap:14px;margin-bottom:30px">
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <span style="flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#C1D72E;display:flex;align-items:center;justify-content:center;font:800 12px/1 'Archivo',sans-serif;color:#1A1B18;margin-top:2px">&#10003;</span>
+          <p style="margin:0;font:400 16px/1.55 'Hanken Grotesk',sans-serif;color:#3D3E3A"><strong style="font-family:'Archivo',sans-serif;font-weight:700">Owner on the tools.</strong> Nico runs the crew and is on site, not in a call centre.</p>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <span style="flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#C1D72E;display:flex;align-items:center;justify-content:center;font:800 12px/1 'Archivo',sans-serif;color:#1A1B18;margin-top:2px">&#10003;</span>
+          <p style="margin:0;font:400 16px/1.55 'Hanken Grotesk',sans-serif;color:#3D3E3A"><strong style="font-family:'Archivo',sans-serif;font-weight:700">Photographed start to finish.</strong> Before, during and after shots sent to your phone.</p>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <span style="flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#C1D72E;display:flex;align-items:center;justify-content:center;font:800 12px/1 'Archivo',sans-serif;color:#1A1B18;margin-top:2px">&#10003;</span>
+          <p style="margin:0;font:400 16px/1.55 'Hanken Grotesk',sans-serif;color:#3D3E3A"><strong style="font-family:'Archivo',sans-serif;font-weight:700">Clean site, every day.</strong> Gardens get covered, debris is carted away, and you won't be left sweeping up after us.</p>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <span style="flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#C1D72E;display:flex;align-items:center;justify-content:center;font:800 12px/1 'Archivo',sans-serif;color:#1A1B18;margin-top:2px">&#10003;</span>
+          <p style="margin:0;font:400 16px/1.55 'Hanken Grotesk',sans-serif;color:#3D3E3A"><strong style="font-family:'Archivo',sans-serif;font-weight:700">10-year workmanship warranty.</strong> Backed by manufacturer product warranties.</p>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));gap:18px;padding-top:28px;border-top:1px solid #E7E5DC">
+        <div>
+          <span data-count="1400" data-suffix="+" style="display:block;font:900 38px/1 'Archivo',sans-serif;letter-spacing:-.03em;color:#202020">1400+</span>
+          <span style="font:400 13px/1.35 'Hanken Grotesk',sans-serif;color:#7B7C75">Perth roofs completed</span>
+        </div>
+        <div>
+          <span data-count="15" data-suffix=" yrs" style="display:block;font:900 38px/1 'Archivo',sans-serif;letter-spacing:-.03em;color:#202020">15 yrs</span>
+          <span style="font:400 13px/1.35 'Hanken Grotesk',sans-serif;color:#7B7C75">In the trade</span>
+        </div>
+        <div>
+          <span data-count="4.4" data-suffix="" style="display:block;font:900 38px/1 'Archivo',sans-serif;letter-spacing:-.03em;color:#202020">4.4</span>
+          <span style="font:400 13px/1.35 'Hanken Grotesk',sans-serif;color:#7B7C75">Google rating</span>
+        </div>
+        <div>
+          <span data-count="24" data-suffix="h" style="display:block;font:900 38px/1 'Archivo',sans-serif;letter-spacing:-.03em;color:#202020">24h</span>
+          <span style="font:400 13px/1.35 'Hanken Grotesk',sans-serif;color:#7B7C75">Quote turnaround</span>
+        </div>
+      </div>
+    </div>
+    <div data-reveal="1" style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:16px">
+      <div style="grid-column:1 / -1;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#E4E2D9">
+        <img src="img/p06.png" alt="Two roof plumbers working on the ridge of a tile roof above the Perth suburbs at sunset" style="display:block;width:100%;height:100%;object-fit:cover" />
+      </div>
+      <div style="aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:#E4E2D9">
+        <img src="img/p07.png" alt="Nico, owner of Upon The Roof, in a high-vis work shirt on a driveway with a ladder against the eave" style="display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%" />
+      </div>
+      <div style="aspect-ratio:1/1;border-radius:18px;background:#202020;color:#FFFFFF;padding:22px;display:flex;flex-direction:column;justify-content:space-between">
+        <span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;text-transform:uppercase;color:#C1D72E">Straight talk</span>
+        <p style="margin:0;font:600 19px/1.35 'Archivo',sans-serif;letter-spacing:-.01em">&ldquo;If your roof only needs a repair, that's what we'll quote. Plenty of roofs in Perth have another ten years in them.&rdquo;</p>
+        <span style="font:400 13px/1.3 'Hanken Grotesk',sans-serif;color:rgba(255,255,255,.6)">Nico — owner, Upon The Roof</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process" style="padding:110px 32px">
+  <div style="max-width:1240px;margin:0 auto">
+    <div data-reveal="1" style="max-width:660px;margin-bottom:54px">
+      <span style="display:block;font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#8FA412;margin-bottom:16px">How it works</span>
+      <h2 style="margin:0 0 14px;font:800 clamp(34px,4vw,50px)/1.06 'Archivo',sans-serif;letter-spacing:-.03em">How a job actually runs</h2>
+      <p style="margin:0;font:400 18px/1.6 'Hanken Grotesk',sans-serif;color:#63645E">You'll know what's happening next at every stage, including what it costs before anyone starts.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:20px">
+      <div data-reveal="1" style="border-top:2px solid #C1D72E;padding-top:22px">
+        <span style="display:block;font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#8FA412;margin-bottom:14px">01</span>
+        <h3 style="margin:0 0 10px;font:800 20px/1.25 'Archivo',sans-serif;letter-spacing:-.02em">Tell us about the roof</h3>
+        <p style="margin:0;font:400 15px/1.6 'Hanken Grotesk',sans-serif;color:#63645E">Forty seconds in the booking form, or one phone call if you'd rather talk. We ring back the same day to sort out a time.</p>
+      </div>
+      <div data-reveal="1" style="border-top:2px solid #E4E2D9;padding-top:22px">
+        <span style="display:block;font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#A9AAA2;margin-bottom:14px">02</span>
+        <h3 style="margin:0 0 10px;font:800 20px/1.25 'Archivo',sans-serif;letter-spacing:-.02em">Free on-site inspection</h3>
+        <p style="margin:0;font:400 15px/1.6 'Hanken Grotesk',sans-serif;color:#63645E">We get up on the roof and into the ceiling space, photograph what we find, and explain it without the trade jargon.</p>
+      </div>
+      <div data-reveal="1" style="border-top:2px solid #E4E2D9;padding-top:22px">
+        <span style="display:block;font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#A9AAA2;margin-bottom:14px">03</span>
+        <h3 style="margin:0 0 10px;font:800 20px/1.25 'Archivo',sans-serif;letter-spacing:-.02em">Fixed quote in 24 hours</h3>
+        <p style="margin:0;font:400 15px/1.6 'Hanken Grotesk',sans-serif;color:#63645E">An itemised scope with a fixed price, colour options and a start date. Nothing on it changes without your say-so.</p>
+      </div>
+      <div data-reveal="1" style="border-top:2px solid #E4E2D9;padding-top:22px">
+        <span style="display:block;font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#A9AAA2;margin-bottom:14px">04</span>
+        <h3 style="margin:0 0 10px;font:800 20px/1.25 'Archivo',sans-serif;letter-spacing:-.02em">Job done, site clean</h3>
+        <p style="margin:0;font:400 15px/1.6 'Hanken Grotesk',sans-serif;color:#63645E">We walk you through the finished job with photos, email the warranty paperwork, and clear everything off your verge.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding:0 32px 110px">
+  <div style="max-width:1240px;margin:0 auto">
+    <div data-reveal="1" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:26px">
+      <h2 style="margin:0;font:800 34px/1.1 'Archivo',sans-serif;letter-spacing:-.02em">Recent work around Perth</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px">
+      <div data-reveal="1" style="position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:#E9E7DE;transition:transform .22s ease,box-shadow .22s ease" style-hover="transform:translateY(-4px);box-shadow:0 18px 36px rgba(32,32,32,.16)">
+        <img src="img/p08.png" alt="Restored dark tile roof on a white rendered home in Doubleview" style="display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.3,1)" style-hover="transform:scale(1.05)" />
+        <span style="position:absolute;bottom:14px;left:14px;font:500 10px/1.3 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#202020;background:rgba(255,255,255,.92);padding:7px 9px;border-radius:6px">restoration — Doubleview</span>
+      </div>
+      <div data-reveal="1" style="position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:#E9E7DE;transition:transform .22s ease,box-shadow .22s ease" style-hover="transform:translateY(-4px);box-shadow:0 18px 36px rgba(32,32,32,.16)">
+        <img src="img/p09.png" alt="New dark Colorbond roof on a character home with a brick chimney in Bassendean" style="display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.3,1)" style-hover="transform:scale(1.05)" />
+        <span style="position:absolute;bottom:14px;left:14px;font:500 10px/1.3 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#202020;background:rgba(255,255,255,.92);padding:7px 9px;border-radius:6px">re-roof — Bassendean</span>
+      </div>
+      <div data-reveal="1" style="position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:#E9E7DE;transition:transform .22s ease,box-shadow .22s ease" style-hover="transform:translateY(-4px);box-shadow:0 18px 36px rgba(32,32,32,.16)">
+        <img src="img/p10.png" alt="New downpipe running down a red brick wall into a soakwell in Mount Lawley" style="display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.3,1)" style-hover="transform:scale(1.05)" />
+        <span style="position:absolute;bottom:14px;left:14px;font:500 10px/1.3 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#202020;background:rgba(255,255,255,.92);padding:7px 9px;border-radius:6px">gutters — Mount Lawley</span>
+      </div>
+      <div data-reveal="1" style="position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:#E9E7DE;transition:transform .22s ease,box-shadow .22s ease" style-hover="transform:translateY(-4px);box-shadow:0 18px 36px rgba(32,32,32,.16)">
+        <img src="img/p11.png" alt="Repaired tile roof section with replacement tiles and new wall flashing in Willetton" style="display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.3,1)" style-hover="transform:scale(1.05)" />
+        <span style="position:absolute;bottom:14px;left:14px;font:500 10px/1.3 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#202020;background:rgba(255,255,255,.92);padding:7px 9px;border-radius:6px">leak repair — Willetton</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" style="background:#FFFFFF;border-top:1px solid #E7E5DC;padding:110px 32px">
+  <div style="max-width:1240px;margin:0 auto">
+    <div data-reveal="1" style="max-width:660px;margin-bottom:48px">
+      <span style="display:block;font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#8FA412;margin-bottom:16px">Reviews</span>
+      <h2 style="margin:0 0 14px;font:800 clamp(34px,4vw,50px)/1.06 'Archivo',sans-serif;letter-spacing:-.03em">What Perth homeowners say</h2>
+      <p style="margin:0;font:400 18px/1.6 'Hanken Grotesk',sans-serif;color:#63645E">Every one of these is from the Google listing. Nico and Jazz get named in most of them, which tells you who actually turns up.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:26px;align-items:stretch">
+      <div data-reveal="1" style="background:#F7F6F1;border:1px solid #E7E5DC;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:20px">
+        <div>
+          <span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;text-transform:uppercase;color:#8A8B84">Google rating</span>
+          <div style="display:flex;align-items:flex-end;gap:12px;margin-top:12px">
+            <span style="font:900 60px/1 'Archivo',sans-serif;letter-spacing:-.04em">4.4</span>
+            <div style="padding-bottom:8px">
+              <span style="display:block;font:700 17px/1 'Archivo',sans-serif;color:#C1A21A">&#9733;&#9733;&#9733;&#9733;<span style="color:#D5D3C8">&#9733;</span></span>
+              <span style="display:block;margin-top:6px;font:400 13px/1 'Hanken Grotesk',sans-serif;color:#7B7C75">Based on 58 reviews</span>
+            </div>
+          </div>
+        </div>
+        <div style="display:grid;gap:8px">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="font:500 11px/1 'IBM Plex Mono',monospace;color:#8A8B84;width:16px">5&#9733;</span>
+            <span style="flex:1;height:6px;border-radius:999px;background:#E4E2D9;overflow:hidden"><span style="display:block;height:100%;width:84%;background:#C1D72E"></span></span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="font:500 11px/1 'IBM Plex Mono',monospace;color:#8A8B84;width:16px">4&#9733;</span>
+            <span style="flex:1;height:6px;border-radius:999px;background:#E4E2D9;overflow:hidden"><span style="display:block;height:100%;width:3%;background:#C1D72E"></span></span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="font:500 11px/1 'IBM Plex Mono',monospace;color:#8A8B84;width:16px">3&#9733;</span>
+            <span style="flex:1;height:6px;border-radius:999px;background:#E4E2D9;overflow:hidden"><span style="display:block;height:100%;width:2%;background:#C1D72E"></span></span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="font:500 11px/1 'IBM Plex Mono',monospace;color:#8A8B84;width:16px">2&#9733;</span>
+            <span style="flex:1;height:6px;border-radius:999px;background:#E4E2D9;overflow:hidden"><span style="display:block;height:100%;width:2%;background:#C1D72E"></span></span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="font:500 11px/1 'IBM Plex Mono',monospace;color:#8A8B84;width:16px">1&#9733;</span>
+            <span style="flex:1;height:6px;border-radius:999px;background:#E4E2D9;overflow:hidden"><span style="display:block;height:100%;width:9%;background:#C1D72E"></span></span>
+          </div>
+        </div>
+        <a href="https://www.google.com/maps/place/Upon+The+Roof/@-31.7321467,115.7504338,12.75z/data=!4m6!3m5!1s0x2bcd533abfc4f437:0x21477c15d842f1a4!8m2!3d-31.7336737!4d115.7963144!16s%2Fg%2F11ls43pqqr?hl=en" target="_blank" rel="noopener" style="display:block;position:relative;border-radius:14px;overflow:hidden;border:1px solid #E4E2D9;transition:transform .22s ease,box-shadow .22s ease" style-hover="transform:translateY(-3px);box-shadow:0 18px 34px rgba(32,32,32,.14)">
+          <img src="uploads/pasted-1786882963118-0.png" alt="Map showing Upon The Roof between Tapping and Sinagra, north of Perth" style="display:block;width:100%;height:auto" />
+          <span style="position:absolute;bottom:12px;left:12px;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.94);padding:9px 12px;border-radius:999px;font:700 12px/1 'Archivo',sans-serif;color:#202020">Open in Google Maps <span style="color:#8FA412">&#8599;</span></span>
+        </a>
+        <a href="https://www.google.com/maps/place/Upon+The+Roof/@-31.7321467,115.7504338,12.75z/data=!4m6!3m5!1s0x2bcd533abfc4f437:0x21477c15d842f1a4!8m2!3d-31.7336737!4d115.7963144!16s%2Fg%2F11ls43pqqr?hl=en" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:9px;align-self:flex-start;font:700 14px/1 'Archivo',sans-serif;color:#202020;border-bottom:2px solid #C1D72E;padding-bottom:4px;transition:gap .18s ease" style-hover="gap:14px;color:#202020">Read the reviews on Google <span>&#8594;</span></a>
+      </div>
+
+      <div style="position:relative;height:640px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0%,#000 11%,#000 89%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0%,#000 11%,#000 89%,rgba(0,0,0,0) 100%)">
+        <div data-reviewtrack="1" style="display:grid;gap:16px;animation:utrScrollUp 110s linear infinite" style-hover="animation-play-state:paused">
+          <article style="background:#F7F6F1;border:1px solid #E7E5DC;border-radius:18px;padding:22px;transition:transform .2s ease,box-shadow .2s ease" style-hover="transform:translateY(-3px);box-shadow:0 16px 34px rgba(32,32,32,.09)">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px">
+              <div style="display:flex;align-items:center;gap:12px">
+                <span style="flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:#C1D72E;display:flex;align-items:center;justify-content:center;font:800 14px/1 'Archivo',sans-serif;color:#1A1B18">OL</span>
+                <div>
+                  <span style="display:block;font:700 15px/1.2 'Archivo',sans-serif">Olivier Lecordier</span>
+                  <span style="display:block;font:400 12px/1.3 'Hanken Grotesk',sans-serif;color:#8A8B84">9 reviews · 2 photos · a month ago</span>
+                </div>
+              </div>
+              <span style="flex:0 0 auto;font:700 13px/1 'Archivo',sans-serif;color:#C1A21A">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            </div>
+            <p style="margin:0;font:400 15px/1.6 'Hanken Grotesk',sans-serif;color:#3D3E3A">We used the services of Upon The Roof to rectify a small leak issue in our roof. From the very first call to Jazz, to meeting Nicco, we were blown away by their professionalism and kindness. Nicco got to work strait away and within 5 minutes on the roof, confirmed where the leak was and how to rectify it. Absolutely would recommend their services to anyone in need of a Roof Plumber. Will definitely be using their services again! Thank you Nicco and Jazz.</p>
+          </article>
+          <article style="background:#F7F6F1;border:1px solid #E7E5DC;border-radius:18px;padding:22px;transition:transform .2s ease,box-shadow .2s ease" style-hover="transform:translateY(-3px);box-shadow:0 16px 34px rgba(32,32,32,.09)">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px">
+              <div style="display:flex;align-items:center;gap:12px">
+                <span style="flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:#202020;display:flex;align-items:center;justify-content:center;font:800 14px/1 'Archivo',sans-serif;color:#C1D72E">DW</span>
+                <div>
+                  <span style="display:block;font:700 15px/1.2 'Archivo',sans-serif">David Wong</span>
+                  <span style="display:block;font:400 12px/1.3 'Hanken Grotesk',sans-serif;color:#8A8B84">4 reviews · a month ago</span>
+                </div>
+              </div>
+              <span style="flex:0 0 auto;font:700 13px/1 'Archivo',sans-serif;color:#C1A21A">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            </div>
+            <p style="margin:0;font:400 15px/1.6 'Hanken Grotesk',sans-serif;color:#3D3E3A">I would highly recommend Nico and Jaz from Upon the Roof to friends and family. No job was too big or small and they are incredibly friendly, knowledgable and well priced. Nico recently attended my house to fix some roofing issues and went above and beyond in completing the job and you could tell he was both passionate about his work and extremely knowledgeable. Thanks Nico and Jaz</p>
+          </article>
+          <article style="background:#F7F6F1;border:1px solid #E7E5DC;border-radius:18px;padding:22px;transition:transform .2s ease,box-shadow .2s ease" style-hover="transform:translateY(-3px);box-shadow:0 16px 34px rgba(32,32,32,.09)">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px">
+              <div style="display:flex;align-items:center;gap:12px">
+                <span style="flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:#C1D72E;display:flex;align-items:center;justify-content:center;font:800 14px/1 'Archivo',sans-serif;color:#1A1B18">SR</span>
+                <div>
+                  <span style="display:block;font:700 15px/1.2 'Archivo',sans-serif">Sylvia Robins</span>
+                  <span style="display:block;font:400 12px/1.3 'Hanken Grotesk',sans-serif;color:#8A8B84">6 reviews · 1 photo · 4 months ago</span>
+                </div>
+              </div>
+              <span style="flex:0 0 auto;font:700 13px/1 'Archivo',sans-serif;color:#C1A21A">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            </div>
+            <p style="margin:0;font:400 15px/1.6 'Hanken Grotesk',sans-serif;color:#3D3E3A">We were very impressed with Upon the Roof. Nico and Jazz were friendly and very helpful from the onset. Nico offered new and practical solutiins to a difficult long term leaking issue. The work was carried out in a timely fashion, with no mess left behind and the price was reasonable. We cant recommend them highly enough.</p>
+          </article>
+          <article style="background:#F7F6F1;border:1px solid #E7E5DC;border-radius:18px;padding:22px;transition:transform .2s ease,box-shadow .2s ease" style-hover="transform:translateY(-3px);box-shadow:0 16px 34px rgba(32,32,32,.09)">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px">
+              <div style="display:flex;align-items:center;gap:12px">
+                <span style="flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:#202020;display:flex;align-items:center;justify-content:center;font:800 14px/1 'Archivo',sans-serif;color:#C1D72E">SG</span>
+                <div>
+                  <span style="display:block;font:700 15px/1.2 'Archivo',sans-serif">Samantha &ldquo;Sam&rdquo; Gregson</span>
+                  <span style="display:block;font:400 12px/1.3 'Hanken Grotesk',sans-serif;color:#8A8B84">Local Guide · 26 reviews · 5 photos · 5 months ago</span>
+                </div>
+              </div>
+              <span style="flex:0 0 auto;font:700 13px/1 'Archivo',sans-serif;color:#C1A21A">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            </div>
+            <p style="margin:0;font:400 15px/1.6 'Hanken Grotesk',sans-serif;color:#3D3E3A">If we could give 6 stars we would! So reliable, great work, great people, you'd be missing out if you went with someone else! They replaced all the gutters on our fairly large house, added &amp; replaced downpipes, added a soakwell (even redid the paving!) and replaced some sheets on our patio roof. All this and didn't miss a beat. Even our dogs loved them - and we know dogs are a good judge!</p>
+          </article>
+          <article style="background:#F7F6F1;border:1px solid #E7E5DC;border-radius:18px;padding:22px;transition:transform .2s ease,box-shadow .2s ease" style-hover="transform:translateY(-3px);box-shadow:0 16px 34px rgba(32,32,32,.09)">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px">
+              <div style="display:flex;align-items:center;gap:12px">
+                <span style="flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:#C1D72E;display:flex;align-items:center;justify-content:center;font:800 14px/1 'Archivo',sans-serif;color:#1A1B18">MM</span>
+                <div>
+                  <span style="display:block;font:700 15px/1.2 'Archivo',sans-serif">M Marques</span>
+                  <span style="display:block;font:400 12px/1.3 'Hanken Grotesk',sans-serif;color:#8A8B84">2 reviews · 4 months ago</span>
+                </div>
+              </div>
+              <span style="flex:0 0 auto;font:700 13px/1 'Archivo',sans-serif;color:#C1A21A">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            </div>
+            <p style="margin:0;font:400 15px/1.6 'Hanken Grotesk',sans-serif;color:#3D3E3A">Great work and highly professional throughout. Nico and Jazz were both friendly, and Nico demonstrated excellent knowledge and expertise. I would highly recommend &ldquo;Upon The Roof&rdquo; for their quality workmanship.</p>
+          </article>
+          <article style="background:#F7F6F1;border:1px solid #E7E5DC;border-radius:18px;padding:22px;transition:transform .2s ease,box-shadow .2s ease" style-hover="transform:translateY(-3px);box-shadow:0 16px 34px rgba(32,32,32,.09)">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px">
+              <div style="display:flex;align-items:center;gap:12px">
+                <span style="flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:#202020;display:flex;align-items:center;justify-content:center;font:800 14px/1 'Archivo',sans-serif;color:#C1D72E">CW</span>
+                <div>
+                  <span style="display:block;font:700 15px/1.2 'Archivo',sans-serif">Chris Watts</span>
+                  <span style="display:block;font:400 12px/1.3 'Hanken Grotesk',sans-serif;color:#8A8B84">Local Guide · 38 reviews · 10 photos · 6 months ago</span>
+                </div>
+              </div>
+              <span style="flex:0 0 auto;font:700 13px/1 'Archivo',sans-serif;color:#C1A21A">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            </div>
+            <p style="margin:0;font:400 15px/1.6 'Hanken Grotesk',sans-serif;color:#3D3E3A">I've just had Nico do a fair bit of work on the roof including fixing gutters/downpipes and replacing EVERY screw on the roof. Did a great job and kept me updated and also fixed other issues that came up during the job. All other communication with Jazz also very good. Support local business!!</p>
+          </article>
+          <article style="background:#F7F6F1;border:1px solid #E7E5DC;border-radius:18px;padding:22px;transition:transform .2s ease,box-shadow .2s ease" style-hover="transform:translateY(-3px);box-shadow:0 16px 34px rgba(32,32,32,.09)">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px">
+              <div style="display:flex;align-items:center;gap:12px">
+                <span style="flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:#C1D72E;display:flex;align-items:center;justify-content:center;font:800 14px/1 'Archivo',sans-serif;color:#1A1B18">D</span>
+                <div>
+                  <span style="display:block;font:700 15px/1.2 'Archivo',sans-serif">Danielle</span>
+                  <span style="display:block;font:400 12px/1.3 'Hanken Grotesk',sans-serif;color:#8A8B84">3 reviews · 8 months ago</span>
+                </div>
+              </div>
+              <span style="flex:0 0 auto;font:700 13px/1 'Archivo',sans-serif;color:#C1A21A">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            </div>
+            <p style="margin:0;font:400 15px/1.6 'Hanken Grotesk',sans-serif;color:#3D3E3A">Nico and Jazz are amazing! Their workmanship and knowledge is incredible. Nico not only provides a great service he is also passionate about his work and goes that extra mile to ensure you understand how everything works and why it needs to be done in a certain way. They are incredibly kind and genuine people and I would recommend them to anyone!</p>
+          </article>
+          <article style="background:#F7F6F1;border:1px solid #E7E5DC;border-radius:18px;padding:22px;transition:transform .2s ease,box-shadow .2s ease" style-hover="transform:translateY(-3px);box-shadow:0 16px 34px rgba(32,32,32,.09)">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px">
+              <div style="display:flex;align-items:center;gap:12px">
+                <span style="flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:#202020;display:flex;align-items:center;justify-content:center;font:800 14px/1 'Archivo',sans-serif;color:#C1D72E">G</span>
+                <div>
+                  <span style="display:block;font:700 15px/1.2 'Archivo',sans-serif">GMB</span>
+                  <span style="display:block;font:400 12px/1.3 'Hanken Grotesk',sans-serif;color:#8A8B84">Local Guide · 55 reviews · a year ago</span>
+                </div>
+              </div>
+              <span style="flex:0 0 auto;font:700 13px/1 'Archivo',sans-serif;color:#C1A21A">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            </div>
+            <p style="margin:0;font:400 15px/1.6 'Hanken Grotesk',sans-serif;color:#3D3E3A">Jazz &amp; Nico from 'Upon The Roof' are all class. From my initial enquiry to the completion of works, the process has been seamless. They were responsive, courteous and Nico went above &amp; beyond in ensuring our roof was ready for not only another winter, but maintenance free for years. Many thanks to you both &amp; highly recommended for any roofing works.</p>
+          </article>
+          <article style="background:#F7F6F1;border:1px solid #E7E5DC;border-radius:18px;padding:22px;transition:transform .2s ease,box-shadow .2s ease" style-hover="transform:translateY(-3px);box-shadow:0 16px 34px rgba(32,32,32,.09)">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px">
+              <div style="display:flex;align-items:center;gap:12px">
+                <span style="flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:#C1D72E;display:flex;align-items:center;justify-content:center;font:800 14px/1 'Archivo',sans-serif;color:#1A1B18">TM</span>
+                <div>
+                  <span style="display:block;font:700 15px/1.2 'Archivo',sans-serif">Tony Mullen</span>
+                  <span style="display:block;font:400 12px/1.3 'Hanken Grotesk',sans-serif;color:#8A8B84">6 reviews · a year ago</span>
+                </div>
+              </div>
+              <span style="flex:0 0 auto;font:700 13px/1 'Archivo',sans-serif;color:#C1A21A">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            </div>
+            <p style="margin:0;font:400 15px/1.6 'Hanken Grotesk',sans-serif;color:#3D3E3A">After getting several quotes from other roofers ranging from $3,000 to $6,000 I was horrified at the cost until Nico turned up and blew me away with a cost of under $900 and a job of only 2-3 hours to fix my valley. He talked me through the repair, showing me how the water was getting in and when the job was done he showed me a load of photos showing his workmanship…bloody great! Nico is an extremely nice guy and I have no hesitation in highly recommending him &amp; his company. Raining today and no more leaks thanks heaps Nico!!</p>
+          </article>
+          <article style="background:#F7F6F1;border:1px solid #E7E5DC;border-radius:18px;padding:22px;transition:transform .2s ease,box-shadow .2s ease" style-hover="transform:translateY(-3px);box-shadow:0 16px 34px rgba(32,32,32,.09)">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px">
+              <div style="display:flex;align-items:center;gap:12px">
+                <span style="flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:#202020;display:flex;align-items:center;justify-content:center;font:800 14px/1 'Archivo',sans-serif;color:#C1D72E">SJ</span>
+                <div>
+                  <span style="display:block;font:700 15px/1.2 'Archivo',sans-serif">Sonya J</span>
+                  <span style="display:block;font:400 12px/1.3 'Hanken Grotesk',sans-serif;color:#8A8B84">Local Guide · 15 reviews · 3 years ago</span>
+                </div>
+              </div>
+              <span style="flex:0 0 auto;font:700 13px/1 'Archivo',sans-serif;color:#C1A21A">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            </div>
+            <p style="margin:0;font:400 15px/1.6 'Hanken Grotesk',sans-serif;color:#3D3E3A">Nico &amp; Jazz were fantastic to deal with. Friendly and professional service. Nico came out and gave a quote within a few days and completed the job a few days later. Relieved it was done before the rain set in for winter. He was fair, honest, pleasant, professional and reliable. Great work. Thank you Nico. You're awesome!</p>
+          </article>
+          <article style="background:#F7F6F1;border:1px solid #E7E5DC;border-radius:18px;padding:22px;transition:transform .2s ease,box-shadow .2s ease" style-hover="transform:translateY(-3px);box-shadow:0 16px 34px rgba(32,32,32,.09)">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px">
+              <div style="display:flex;align-items:center;gap:12px">
+                <span style="flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:#C1D72E;display:flex;align-items:center;justify-content:center;font:800 14px/1 'Archivo',sans-serif;color:#1A1B18">LD</span>
+                <div>
+                  <span style="display:block;font:700 15px/1.2 'Archivo',sans-serif">Lance Dickison</span>
+                  <span style="display:block;font:400 12px/1.3 'Hanken Grotesk',sans-serif;color:#8A8B84">Local Guide · 38 reviews · a year ago</span>
+                </div>
+              </div>
+              <span style="flex:0 0 auto;font:700 13px/1 'Archivo',sans-serif;color:#C1A21A">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            </div>
+            <p style="margin:0;font:400 15px/1.6 'Hanken Grotesk',sans-serif;color:#3D3E3A">Wonderfully friendly, stunning ethics, and beautiful workmanship at a damned good price. Once the issue was identified, Nico sent through quality photos to show the problem, how it would be addressed, and a very fair quote. Absolutely delighted with the end result! Thank you Nico and Jas!</p>
+          </article>
+          <article style="background:#F7F6F1;border:1px solid #E7E5DC;border-radius:18px;padding:22px;transition:transform .2s ease,box-shadow .2s ease" style-hover="transform:translateY(-3px);box-shadow:0 16px 34px rgba(32,32,32,.09)">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px">
+              <div style="display:flex;align-items:center;gap:12px">
+                <span style="flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:#C1D72E;display:flex;align-items:center;justify-content:center;font:800 14px/1 'Archivo',sans-serif;color:#1A1B18">OL</span>
+                <div>
+                  <span style="display:block;font:700 15px/1.2 'Archivo',sans-serif">Olivier Lecordier</span>
+                  <span style="display:block;font:400 12px/1.3 'Hanken Grotesk',sans-serif;color:#8A8B84">9 reviews · 2 photos · a month ago</span>
+                </div>
+              </div>
+              <span style="flex:0 0 auto;font:700 13px/1 'Archivo',sans-serif;color:#C1A21A">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            </div>
+            <p style="margin:0;font:400 15px/1.6 'Hanken Grotesk',sans-serif;color:#3D3E3A">We used the services of Upon The Roof to rectify a small leak issue in our roof. From the very first call to Jazz, to meeting Nicco, we were blown away by their professionalism and kindness. Nicco got to work strait away and within 5 minutes on the roof, confirmed where the leak was and how to rectify it. Absolutely would recommend their services to anyone in need of a Roof Plumber. Will definitely be using their services again! Thank you Nicco and Jazz.</p>
+          </article>
+          <article style="background:#F7F6F1;border:1px solid #E7E5DC;border-radius:18px;padding:22px;transition:transform .2s ease,box-shadow .2s ease" style-hover="transform:translateY(-3px);box-shadow:0 16px 34px rgba(32,32,32,.09)">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px">
+              <div style="display:flex;align-items:center;gap:12px">
+                <span style="flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:#202020;display:flex;align-items:center;justify-content:center;font:800 14px/1 'Archivo',sans-serif;color:#C1D72E">DW</span>
+                <div>
+                  <span style="display:block;font:700 15px/1.2 'Archivo',sans-serif">David Wong</span>
+                  <span style="display:block;font:400 12px/1.3 'Hanken Grotesk',sans-serif;color:#8A8B84">4 reviews · a month ago</span>
+                </div>
+              </div>
+              <span style="flex:0 0 auto;font:700 13px/1 'Archivo',sans-serif;color:#C1A21A">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            </div>
+            <p style="margin:0;font:400 15px/1.6 'Hanken Grotesk',sans-serif;color:#3D3E3A">I would highly recommend Nico and Jaz from Upon the Roof to friends and family. No job was too big or small and they are incredibly friendly, knowledgable and well priced. Nico recently attended my house to fix some roofing issues and went above and beyond in completing the job and you could tell he was both passionate about his work and extremely knowledgeable. Thanks Nico and Jaz</p>
+          </article>
+          <article style="background:#F7F6F1;border:1px solid #E7E5DC;border-radius:18px;padding:22px;transition:transform .2s ease,box-shadow .2s ease" style-hover="transform:translateY(-3px);box-shadow:0 16px 34px rgba(32,32,32,.09)">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px">
+              <div style="display:flex;align-items:center;gap:12px">
+                <span style="flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:#C1D72E;display:flex;align-items:center;justify-content:center;font:800 14px/1 'Archivo',sans-serif;color:#1A1B18">SR</span>
+                <div>
+                  <span style="display:block;font:700 15px/1.2 'Archivo',sans-serif">Sylvia Robins</span>
+                  <span style="display:block;font:400 12px/1.3 'Hanken Grotesk',sans-serif;color:#8A8B84">6 reviews · 1 photo · 4 months ago</span>
+                </div>
+              </div>
+              <span style="flex:0 0 auto;font:700 13px/1 'Archivo',sans-serif;color:#C1A21A">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            </div>
+            <p style="margin:0;font:400 15px/1.6 'Hanken Grotesk',sans-serif;color:#3D3E3A">We were very impressed with Upon the Roof. Nico and Jazz were friendly and very helpful from the onset. Nico offered new and practical solutiins to a difficult long term leaking issue. The work was carried out in a timely fashion, with no mess left behind and the price was reasonable. We cant recommend them highly enough.</p>
+          </article>
+          <article style="background:#F7F6F1;border:1px solid #E7E5DC;border-radius:18px;padding:22px;transition:transform .2s ease,box-shadow .2s ease" style-hover="transform:translateY(-3px);box-shadow:0 16px 34px rgba(32,32,32,.09)">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px">
+              <div style="display:flex;align-items:center;gap:12px">
+                <span style="flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:#202020;display:flex;align-items:center;justify-content:center;font:800 14px/1 'Archivo',sans-serif;color:#C1D72E">SG</span>
+                <div>
+                  <span style="display:block;font:700 15px/1.2 'Archivo',sans-serif">Samantha &ldquo;Sam&rdquo; Gregson</span>
+                  <span style="display:block;font:400 12px/1.3 'Hanken Grotesk',sans-serif;color:#8A8B84">Local Guide · 26 reviews · 5 photos · 5 months ago</span>
+                </div>
+              </div>
+              <span style="flex:0 0 auto;font:700 13px/1 'Archivo',sans-serif;color:#C1A21A">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            </div>
+            <p style="margin:0;font:400 15px/1.6 'Hanken Grotesk',sans-serif;color:#3D3E3A">If we could give 6 stars we would! So reliable, great work, great people, you'd be missing out if you went with someone else! They replaced all the gutters on our fairly large house, added &amp; replaced downpipes, added a soakwell (even redid the paving!) and replaced some sheets on our patio roof. All this and didn't miss a beat. Even our dogs loved them - and we know dogs are a good judge!</p>
+          </article>
+          <article style="background:#F7F6F1;border:1px solid #E7E5DC;border-radius:18px;padding:22px;transition:transform .2s ease,box-shadow .2s ease" style-hover="transform:translateY(-3px);box-shadow:0 16px 34px rgba(32,32,32,.09)">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px">
+              <div style="display:flex;align-items:center;gap:12px">
+                <span style="flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:#C1D72E;display:flex;align-items:center;justify-content:center;font:800 14px/1 'Archivo',sans-serif;color:#1A1B18">MM</span>
+                <div>
+                  <span style="display:block;font:700 15px/1.2 'Archivo',sans-serif">M Marques</span>
+                  <span style="display:block;font:400 12px/1.3 'Hanken Grotesk',sans-serif;color:#8A8B84">2 reviews · 4 months ago</span>
+                </div>
+              </div>
+              <span style="flex:0 0 auto;font:700 13px/1 'Archivo',sans-serif;color:#C1A21A">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            </div>
+            <p style="margin:0;font:400 15px/1.6 'Hanken Grotesk',sans-serif;color:#3D3E3A">Great work and highly professional throughout. Nico and Jazz were both friendly, and Nico demonstrated excellent knowledge and expertise. I would highly recommend &ldquo;Upon The Roof&rdquo; for their quality workmanship.</p>
+          </article>
+          <article style="background:#F7F6F1;border:1px solid #E7E5DC;border-radius:18px;padding:22px;transition:transform .2s ease,box-shadow .2s ease" style-hover="transform:translateY(-3px);box-shadow:0 16px 34px rgba(32,32,32,.09)">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px">
+              <div style="display:flex;align-items:center;gap:12px">
+                <span style="flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:#202020;display:flex;align-items:center;justify-content:center;font:800 14px/1 'Archivo',sans-serif;color:#C1D72E">CW</span>
+                <div>
+                  <span style="display:block;font:700 15px/1.2 'Archivo',sans-serif">Chris Watts</span>
+                  <span style="display:block;font:400 12px/1.3 'Hanken Grotesk',sans-serif;color:#8A8B84">Local Guide · 38 reviews · 10 photos · 6 months ago</span>
+                </div>
+              </div>
+              <span style="flex:0 0 auto;font:700 13px/1 'Archivo',sans-serif;color:#C1A21A">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            </div>
+            <p style="margin:0;font:400 15px/1.6 'Hanken Grotesk',sans-serif;color:#3D3E3A">I've just had Nico do a fair bit of work on the roof including fixing gutters/downpipes and replacing EVERY screw on the roof. Did a great job and kept me updated and also fixed other issues that came up during the job. All other communication with Jazz also very good. Support local business!!</p>
+          </article>
+          <article style="background:#F7F6F1;border:1px solid #E7E5DC;border-radius:18px;padding:22px;transition:transform .2s ease,box-shadow .2s ease" style-hover="transform:translateY(-3px);box-shadow:0 16px 34px rgba(32,32,32,.09)">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px">
+              <div style="display:flex;align-items:center;gap:12px">
+                <span style="flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:#C1D72E;display:flex;align-items:center;justify-content:center;font:800 14px/1 'Archivo',sans-serif;color:#1A1B18">D</span>
+                <div>
+                  <span style="display:block;font:700 15px/1.2 'Archivo',sans-serif">Danielle</span>
+                  <span style="display:block;font:400 12px/1.3 'Hanken Grotesk',sans-serif;color:#8A8B84">3 reviews · 8 months ago</span>
+                </div>
+              </div>
+              <span style="flex:0 0 auto;font:700 13px/1 'Archivo',sans-serif;color:#C1A21A">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            </div>
+            <p style="margin:0;font:400 15px/1.6 'Hanken Grotesk',sans-serif;color:#3D3E3A">Nico and Jazz are amazing! Their workmanship and knowledge is incredible. Nico not only provides a great service he is also passionate about his work and goes that extra mile to ensure you understand how everything works and why it needs to be done in a certain way. They are incredibly kind and genuine people and I would recommend them to anyone!</p>
+          </article>
+          <article style="background:#F7F6F1;border:1px solid #E7E5DC;border-radius:18px;padding:22px;transition:transform .2s ease,box-shadow .2s ease" style-hover="transform:translateY(-3px);box-shadow:0 16px 34px rgba(32,32,32,.09)">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px">
+              <div style="display:flex;align-items:center;gap:12px">
+                <span style="flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:#202020;display:flex;align-items:center;justify-content:center;font:800 14px/1 'Archivo',sans-serif;color:#C1D72E">G</span>
+                <div>
+                  <span style="display:block;font:700 15px/1.2 'Archivo',sans-serif">GMB</span>
+                  <span style="display:block;font:400 12px/1.3 'Hanken Grotesk',sans-serif;color:#8A8B84">Local Guide · 55 reviews · a year ago</span>
+                </div>
+              </div>
+              <span style="flex:0 0 auto;font:700 13px/1 'Archivo',sans-serif;color:#C1A21A">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            </div>
+            <p style="margin:0;font:400 15px/1.6 'Hanken Grotesk',sans-serif;color:#3D3E3A">Jazz &amp; Nico from 'Upon The Roof' are all class. From my initial enquiry to the completion of works, the process has been seamless. They were responsive, courteous and Nico went above &amp; beyond in ensuring our roof was ready for not only another winter, but maintenance free for years. Many thanks to you both &amp; highly recommended for any roofing works.</p>
+          </article>
+          <article style="background:#F7F6F1;border:1px solid #E7E5DC;border-radius:18px;padding:22px;transition:transform .2s ease,box-shadow .2s ease" style-hover="transform:translateY(-3px);box-shadow:0 16px 34px rgba(32,32,32,.09)">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px">
+              <div style="display:flex;align-items:center;gap:12px">
+                <span style="flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:#C1D72E;display:flex;align-items:center;justify-content:center;font:800 14px/1 'Archivo',sans-serif;color:#1A1B18">TM</span>
+                <div>
+                  <span style="display:block;font:700 15px/1.2 'Archivo',sans-serif">Tony Mullen</span>
+                  <span style="display:block;font:400 12px/1.3 'Hanken Grotesk',sans-serif;color:#8A8B84">6 reviews · a year ago</span>
+                </div>
+              </div>
+              <span style="flex:0 0 auto;font:700 13px/1 'Archivo',sans-serif;color:#C1A21A">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            </div>
+            <p style="margin:0;font:400 15px/1.6 'Hanken Grotesk',sans-serif;color:#3D3E3A">After getting several quotes from other roofers ranging from $3,000 to $6,000 I was horrified at the cost until Nico turned up and blew me away with a cost of under $900 and a job of only 2-3 hours to fix my valley. He talked me through the repair, showing me how the water was getting in and when the job was done he showed me a load of photos showing his workmanship…bloody great! Nico is an extremely nice guy and I have no hesitation in highly recommending him &amp; his company. Raining today and no more leaks thanks heaps Nico!!</p>
+          </article>
+          <article style="background:#F7F6F1;border:1px solid #E7E5DC;border-radius:18px;padding:22px;transition:transform .2s ease,box-shadow .2s ease" style-hover="transform:translateY(-3px);box-shadow:0 16px 34px rgba(32,32,32,.09)">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px">
+              <div style="display:flex;align-items:center;gap:12px">
+                <span style="flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:#202020;display:flex;align-items:center;justify-content:center;font:800 14px/1 'Archivo',sans-serif;color:#C1D72E">SJ</span>
+                <div>
+                  <span style="display:block;font:700 15px/1.2 'Archivo',sans-serif">Sonya J</span>
+                  <span style="display:block;font:400 12px/1.3 'Hanken Grotesk',sans-serif;color:#8A8B84">Local Guide · 15 reviews · 3 years ago</span>
+                </div>
+              </div>
+              <span style="flex:0 0 auto;font:700 13px/1 'Archivo',sans-serif;color:#C1A21A">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            </div>
+            <p style="margin:0;font:400 15px/1.6 'Hanken Grotesk',sans-serif;color:#3D3E3A">Nico &amp; Jazz were fantastic to deal with. Friendly and professional service. Nico came out and gave a quote within a few days and completed the job a few days later. Relieved it was done before the rain set in for winter. He was fair, honest, pleasant, professional and reliable. Great work. Thank you Nico. You're awesome!</p>
+          </article>
+          <article style="background:#F7F6F1;border:1px solid #E7E5DC;border-radius:18px;padding:22px;transition:transform .2s ease,box-shadow .2s ease" style-hover="transform:translateY(-3px);box-shadow:0 16px 34px rgba(32,32,32,.09)">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px">
+              <div style="display:flex;align-items:center;gap:12px">
+                <span style="flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:#C1D72E;display:flex;align-items:center;justify-content:center;font:800 14px/1 'Archivo',sans-serif;color:#1A1B18">LD</span>
+                <div>
+                  <span style="display:block;font:700 15px/1.2 'Archivo',sans-serif">Lance Dickison</span>
+                  <span style="display:block;font:400 12px/1.3 'Hanken Grotesk',sans-serif;color:#8A8B84">Local Guide · 38 reviews · a year ago</span>
+                </div>
+              </div>
+              <span style="flex:0 0 auto;font:700 13px/1 'Archivo',sans-serif;color:#C1A21A">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            </div>
+            <p style="margin:0;font:400 15px/1.6 'Hanken Grotesk',sans-serif;color:#3D3E3A">Wonderfully friendly, stunning ethics, and beautiful workmanship at a damned good price. Once the issue was identified, Nico sent through quality photos to show the problem, how it would be addressed, and a very fair quote. Absolutely delighted with the end result! Thank you Nico and Jas!</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="background:#FFFFFF;padding:0 32px 110px">
+  <div style="max-width:900px;margin:0 auto">
+    <h2 data-reveal="1" style="margin:0 0 34px;font:800 clamp(28px,3.2vw,40px)/1.1 'Archivo',sans-serif;letter-spacing:-.03em">Questions we get asked</h2>
+    <div style="display:grid;gap:12px">
+      <div data-reveal="1" style="border:1px solid #E7E5DC;border-radius:16px;background:#F7F6F1;overflow:hidden">
+        <button type="button" data-faq="0" onClick="{{ toggleFaq }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:18px;background:transparent;border:none;padding:22px 24px;text-align:left;font:700 18px/1.3 'Archivo',sans-serif;color:#202020">How much does a roof restoration cost in Perth?
+          <span data-chev="0" style="flex:0 0 auto;font:700 20px/1 'Archivo',sans-serif;color:#8FA412;transition:transform .25s cubic-bezier(.2,.7,.3,1)">+</span>
+        </button>
+        <sc-if value="{{ faq0 }}" hint-placeholder-val="{{ false }}">
+          <p style="margin:0;padding:0 24px 24px;font:400 16px/1.65 'Hanken Grotesk',sans-serif;color:#63645E">It depends on the size, pitch and condition of the roof. Most single-storey homes land between $4,500 and $8,500, but we won't guess at it over the phone. The inspection is free and the written quote is fixed.</p>
+        </sc-if>
+      </div>
+      <div data-reveal="1" style="border:1px solid #E7E5DC;border-radius:16px;background:#F7F6F1;overflow:hidden">
+        <button type="button" data-faq="1" onClick="{{ toggleFaq }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:18px;background:transparent;border:none;padding:22px 24px;text-align:left;font:700 18px/1.3 'Archivo',sans-serif;color:#202020">Do you charge for the inspection or quote?
+          <span data-chev="1" style="flex:0 0 auto;font:700 20px/1 'Archivo',sans-serif;color:#8FA412;transition:transform .25s cubic-bezier(.2,.7,.3,1)">+</span>
+        </button>
+        <sc-if value="{{ faq1 }}" hint-placeholder-val="{{ false }}">
+          <p style="margin:0;padding:0 24px 24px;font:400 16px/1.65 'Hanken Grotesk',sans-serif;color:#63645E">No. Inspections and quotes are free across the Perth metro, and there's no obligation afterwards. Emergency leak callouts are quoted before any work starts.</p>
+        </sc-if>
+      </div>
+      <div data-reveal="1" style="border:1px solid #E7E5DC;border-radius:16px;background:#F7F6F1;overflow:hidden">
+        <button type="button" data-faq="2" onClick="{{ toggleFaq }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:18px;background:transparent;border:none;padding:22px 24px;text-align:left;font:700 18px/1.3 'Archivo',sans-serif;color:#202020">Which suburbs do you cover?
+          <span data-chev="2" style="flex:0 0 auto;font:700 20px/1 'Archivo',sans-serif;color:#8FA412;transition:transform .25s cubic-bezier(.2,.7,.3,1)">+</span>
+        </button>
+        <sc-if value="{{ faq2 }}" hint-placeholder-val="{{ false }}">
+          <p style="margin:0;padding:0 24px 24px;font:400 16px/1.65 'Hanken Grotesk',sans-serif;color:#63645E">The whole Perth metro. We're based near Tapping, so the northern suburbs are our backyard, and we head south to Mandurah and east through the hills regularly. Further out than that, ring us and we'll tell you straight whether it's worth the trip.</p>
+        </sc-if>
+      </div>
+      <div data-reveal="1" style="border:1px solid #E7E5DC;border-radius:16px;background:#F7F6F1;overflow:hidden">
+        <button type="button" data-faq="3" onClick="{{ toggleFaq }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:18px;background:transparent;border:none;padding:22px 24px;text-align:left;font:700 18px/1.3 'Archivo',sans-serif;color:#202020">Can you work with my insurance claim?
+          <span data-chev="3" style="flex:0 0 auto;font:700 20px/1 'Archivo',sans-serif;color:#8FA412;transition:transform .25s cubic-bezier(.2,.7,.3,1)">+</span>
+        </button>
+        <sc-if value="{{ faq3 }}" hint-placeholder-val="{{ false }}">
+          <p style="margin:0;padding:0 24px 24px;font:400 16px/1.65 'Hanken Grotesk',sans-serif;color:#63645E">Yes. We document the damage in the format assessors want and provide itemised scopes. If dealing with the insurer is doing your head in, we'll speak to them for you.</p>
+        </sc-if>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#16181A;color:#FFFFFF;padding:96px 32px;position:relative;overflow:hidden">
+  <img src="img/cta-bg.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%" />
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,#16181A 0%,rgba(22,24,26,.96) 38%,rgba(22,24,26,.8) 60%,rgba(22,24,26,.46) 84%,rgba(22,24,26,.34) 100%)"></div>
+  <div data-reveal="1" style="position:relative;max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:40px">
+    <div style="max-width:640px">
+      <h2 style="margin:0 0 14px;font:900 clamp(32px,3.7vw,46px)/1.06 'Archivo',sans-serif;letter-spacing:-.03em">Get a fixed price on your roof this week</h2>
+      <p style="margin:0;font:400 18px/1.6 'Hanken Grotesk',sans-serif;color:rgba(255,255,255,.7)">The inspection is free and the written price lands within a day. If the answer's no, we won't ring you about it again.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:14px">
+      <button type="button" onClick="{{ goBook }}" data-magnet="1" style="display:inline-flex;align-items:center;gap:10px;background:#C1D72E;color:#1A1B18;border:none;border-radius:999px;padding:18px 28px;font:800 16px/1 'Archivo',sans-serif;box-shadow:0 12px 30px rgba(193,215,46,.3);transition:transform .18s cubic-bezier(.2,.7,.3,1),box-shadow .18s ease,background .18s ease" style-hover="transform:translateY(-2px);box-shadow:0 18px 40px rgba(193,215,46,.45);background:#CBE23A">Book my inspection
+        <span style="font:700 17px/1 'Archivo',sans-serif">&#8594;</span>
+      </button>
+      <a href="{{ telHref }}" style="display:inline-flex;align-items:center;gap:11px;border:1px solid rgba(255,255,255,.26);color:#FFFFFF;border-radius:999px;padding:18px 26px;font:700 16px/1 'Archivo',sans-serif;transition:background .18s ease,transform .18s ease" style-hover="background:rgba(255,255,255,.09);transform:translateY(-2px);color:#FFFFFF">
+        <span style="color:#C1D72E">&#9742;</span>{{ phone }}
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer style="background:#0F1011;color:rgba(255,255,255,.62);padding:64px 32px 40px">
+  <div style="max-width:1240px;margin:0 auto">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:40px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.1)">
+      <div>
+        <img src="uploads/logo.png" alt="Upon The Roof" style="height:34px;width:auto;display:block;margin-bottom:18px;filter:brightness(0) invert(1)" />
+        <p style="margin:0 0 18px;max-width:320px;font:400 15px/1.6 'Hanken Grotesk',sans-serif">Roof plumbing for Perth homes: restorations, leak repairs, re-roofs, gutters and storm damage.</p>
+        <span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.4)">Licence PL 8842 · ABN 00 000 000 000</span>
+      </div>
+      <div>
+        <span style="display:block;font:700 14px/1 'Archivo',sans-serif;color:#FFFFFF;margin-bottom:16px">Services</span>
+        <div style="display:grid;gap:10px">
+          <a href="#services" style="font:400 15px/1.3 'Hanken Grotesk',sans-serif;color:rgba(255,255,255,.62);transition:color .16s ease" style-hover="color:#C1D72E">Roof restoration</a>
+          <a href="#services" style="font:400 15px/1.3 'Hanken Grotesk',sans-serif;color:rgba(255,255,255,.62);transition:color .16s ease" style-hover="color:#C1D72E">Leak detection &amp; repair</a>
+          <a href="#services" style="font:400 15px/1.3 'Hanken Grotesk',sans-serif;color:rgba(255,255,255,.62);transition:color .16s ease" style-hover="color:#C1D72E">Re-roofing</a>
+          <a href="#services" style="font:400 15px/1.3 'Hanken Grotesk',sans-serif;color:rgba(255,255,255,.62);transition:color .16s ease" style-hover="color:#C1D72E">Gutters &amp; downpipes</a>
+        </div>
+      </div>
+      <div>
+        <span style="display:block;font:700 14px/1 'Archivo',sans-serif;color:#FFFFFF;margin-bottom:16px">Areas we cover</span>
+        <div style="display:grid;gap:10px">
+          <span style="font:400 15px/1.3 'Hanken Grotesk',sans-serif">Northern suburbs</span>
+          <span style="font:400 15px/1.3 'Hanken Grotesk',sans-serif">Western suburbs</span>
+          <span style="font:400 15px/1.3 'Hanken Grotesk',sans-serif">Southern river</span>
+          <span style="font:400 15px/1.3 'Hanken Grotesk',sans-serif">Perth hills</span>
+        </div>
+      </div>
+      <div>
+        <span style="display:block;font:700 14px/1 'Archivo',sans-serif;color:#FFFFFF;margin-bottom:16px">Get in touch</span>
+        <div style="display:grid;gap:12px">
+          <a href="{{ telHref }}" style="font:800 20px/1 'Archivo',sans-serif;color:#C1D72E" style-hover="color:#D3E45C">{{ phone }}</a>
+          <a href="mailto:info@upontheroof.com.au" style="font:400 15px/1.3 'Hanken Grotesk',sans-serif;color:rgba(255,255,255,.62);transition:color .16s ease" style-hover="color:#C1D72E">info@upontheroof.com.au</a>
+          <span style="font:400 15px/1.5 'Hanken Grotesk',sans-serif">Mon–Sat, 7am–5pm<br />Emergency leaks: anytime</span>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:26px">
+      <span style="font:400 13px/1 'Hanken Grotesk',sans-serif;color:rgba(255,255,255,.4)">&copy; 2026 Upon The Roof. All rights reserved.</span>
+      <span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.3)">Concept design · Upon The Roof</span>
+    </div>
+  </div>
+</footer>
+
+<sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+  <div data-modalwrap="1" onClick="{{ backdropClose }}" style="position:fixed;inset:0;z-index:90;background:rgba(12,13,12,.74);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:24px">
+    <div data-bookcard="1" role="dialog" aria-modal="true" style="position:relative;width:100%;max-width:560px;max-height:92vh;overflow-y:auto;border-radius:22px;box-shadow:0 40px 90px rgba(10,11,10,.5)">
+      <button type="button" onClick="{{ closeBook }}" aria-label="Close" style="position:absolute;top:18px;right:18px;z-index:2;width:34px;height:34px;border-radius:50%;border:1px solid #E4E2D9;background:#FFFFFF;font:600 16px/1 'Archivo',sans-serif;color:#6B6C67;display:flex;align-items:center;justify-content:center;transition:background .16s ease,color .16s ease,transform .16s ease" style-hover="background:#202020;color:#FFFFFF;transform:rotate(90deg)">&#10005;</button>
+      <dc-import name="BookingForm" phone="{{ phone }}" hint-size="100%,560px"></dc-import>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ stickyCta }}" hint-placeholder-val="{{ false }}">
+  <div data-stickybar="1" style="position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(22,24,26,.96);backdrop-filter:blur(12px);border-top:1px solid rgba(193,215,46,.35);padding:12px 20px;display:flex;align-items:center;justify-content:center;gap:12px;transform:translateY(120%);transition:transform .35s cubic-bezier(.2,.7,.3,1)">
+    <a href="{{ telHref }}" style="display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.24);color:#FFFFFF;border-radius:999px;padding:13px 20px;font:700 14px/1 'Archivo',sans-serif" style-hover="background:rgba(255,255,255,.1);color:#FFFFFF">
+      <span style="color:#C1D72E">&#9742;</span>Call now
+    </a>
+    <button type="button" onClick="{{ goBook }}" style="display:inline-flex;align-items:center;gap:9px;background:#C1D72E;color:#1A1B18;border:none;border-radius:999px;padding:13px 22px;font:800 14px/1 'Archivo',sans-serif">Book a free inspection <span>&#8594;</span></button>
+  </div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;phone&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;(08) 6555 0184&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contact&quot;},&quot;stickyCta&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Behaviour&quot;}}">
+class Component extends DCLogic {
+  state = { faq: 0, modal: false };
+
+  renderVals() {
+    const phone = this.props.phone ?? "(08) 6555 0184";
+    return {
+      phone,
+      telHref: "tel:" + phone.replace(/[^0-9+]/g, ""),
+      stickyCta: this.props.stickyCta ?? true,
+      modalOpen: this.state.modal,
+      faq0: this.state.faq === 0, faq1: this.state.faq === 1,
+      faq2: this.state.faq === 2, faq3: this.state.faq === 3,
+      toggleFaq: (e) => {
+        const i = Number(e.currentTarget.dataset.faq);
+        this.setState({ faq: this.state.faq === i ? -1 : i });
+      },
+      goBook: (e) => {
+        if (e) e.preventDefault();
+        document.body.style.overflow = "hidden";
+        this.setState({ modal: true });
+      },
+      closeBook: () => this.closeModal(),
+      backdropClose: (e) => { if (e.target === e.currentTarget) this.closeModal(); }
+    };
+  }
+
+  closeModal() {
+    document.body.style.overflow = "";
+    this.setState({ modal: false });
+  }
+
+  componentDidMount() {
+    this.onScroll = () => {
+      const h = document.querySelector("[data-utr-header]");
+      if (h) h.style.boxShadow = window.scrollY > 40 ? "0 10px 30px rgba(32,32,32,.09)" : "none";
+      const bar = document.querySelector("[data-stickybar]");
+      if (bar) {
+        const past = window.scrollY > window.innerHeight * 0.9;
+        const nearEnd = window.scrollY + window.innerHeight > document.body.scrollHeight - 240;
+        bar.style.transform = past && !nearEnd ? "translateY(0)" : "translateY(120%)";
+      }
+    };
+    window.addEventListener("scroll", this.onScroll, { passive: true });
+    this.onScroll();
+    this.onKey = (e) => { if (e.key === "Escape" && this.state.modal) this.closeModal(); };
+    document.addEventListener("keydown", this.onKey);
+
+    this.onMove = (e) => {
+      const t = e.target.closest ? e.target.closest("[data-magnet]") : null;
+      if (!t || !window.gsap) return;
+      const r = t.getBoundingClientRect();
+      window.gsap.to(t, { x: (e.clientX - (r.left + r.width / 2)) * 0.12, y: (e.clientY - (r.top + r.height / 2)) * 0.16, duration: 0.35, ease: "power3.out" });
+    };
+    this.onLeave = (e) => {
+      const t = e.target.closest ? e.target.closest("[data-magnet]") : null;
+      if (t && window.gsap) window.gsap.to(t, { x: 0, y: 0, duration: 0.5, ease: "elastic.out(1,0.4)" });
+    };
+    document.addEventListener("mousemove", this.onMove);
+    document.addEventListener("mouseout", this.onLeave);
+
+    this.waitGsap(0);
+  }
+
+  waitGsap(tries) {
+    if (!window.gsap || !window.ScrollTrigger) {
+      if (tries < 60) this.timer = setTimeout(() => this.waitGsap(tries + 1), 100);
+      return;
+    }
+    const gsap = window.gsap, ST = window.ScrollTrigger;
+    gsap.registerPlugin(ST);
+
+    const hero = document.querySelector("[data-hero]");
+    if (hero) gsap.from(hero.children, { y: 26, opacity: 0, duration: 0.85, stagger: 0.075, ease: "power3.out" });
+    const side = document.querySelector("[data-heroside]");
+    if (side) gsap.from(side, { y: 34, opacity: 0, duration: 0.9, delay: 0.2, ease: "power3.out" });
+
+    gsap.utils.toArray("[data-reveal]").forEach((el) => {
+      gsap.from(el, { y: 30, opacity: 0, duration: 0.75, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 88%" } });
+    });
+
+    gsap.utils.toArray("[data-count]").forEach((el) => {
+      const target = parseFloat(el.dataset.count);
+      const suffix = el.dataset.suffix || "";
+      const dec = String(target).indexOf(".") > -1 ? 1 : 0;
+      const o = { v: 0 };
+      gsap.to(o, {
+        v: target, duration: 1.4, ease: "power2.out",
+        scrollTrigger: { trigger: el, start: "top 90%" },
+        onUpdate: () => {
+          const n = dec ? o.v.toFixed(1) : Math.round(o.v).toLocaleString("en-AU");
+          el.textContent = n + suffix;
+        }
+      });
+    });
+  }
+
+  componentDidUpdate(prevProps, prevState) {
+    document.querySelectorAll("[data-chev]").forEach((c) => {
+      c.style.transform = Number(c.dataset.chev) === this.state.faq ? "rotate(45deg)" : "rotate(0deg)";
+    });
+    if (!prevState.modal && this.state.modal && window.gsap) {
+      const wrap = document.querySelector("[data-modalwrap]");
+      const card = document.querySelector("[data-bookcard]");
+      if (wrap) window.gsap.fromTo(wrap, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" });
+      if (card) window.gsap.fromTo(card, { y: 24, scale: 0.97, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.45, ease: "power3.out" });
+    }
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener("scroll", this.onScroll);
+    document.removeEventListener("mousemove", this.onMove);
+    document.removeEventListener("mouseout", this.onLeave);
+    document.removeEventListener("keydown", this.onKey);
+    document.body.style.overflow = "";
+    if (this.timer) clearTimeout(this.timer);
+    if (window.ScrollTrigger) window.ScrollTrigger.getAll().forEach((t) => t.kill());
+  }
+}
+</script>
+</body>
+</html>
