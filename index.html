@@ -31,34 +31,69 @@ button{cursor:pointer}
 <div style="width:100%;overflow-x:hidden">
 
 <header data-utr-header="1" style="position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(247,246,241,.88);backdrop-filter:blur(14px);border-bottom:1px solid #E7E5DC;transition:box-shadow .25s ease,background .25s ease">
-  <div style="max-width:1240px;margin:0 auto;padding:14px 28px;min-height:80px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px">
+  <div style="max-width:1240px;margin:0 auto;padding:12px clamp(16px,3.5vw,28px);min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px">
     <a href="#top" style="display:flex;align-items:center;flex:0 0 auto">
-      <img src="uploads/logo.png" alt="Upon The Roof — complete roof plumbing solutions" style="height:38px;width:auto;display:block" />
+      <img src="uploads/logo.png" alt="Upon The Roof — complete roof plumbing solutions" style="height:clamp(30px,3.4vw,38px);width:auto;display:block" />
     </a>
-    <nav style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px">
-      <a href="#services" style="font:600 14px/1 'Archivo',sans-serif;letter-spacing:.01em;white-space:nowrap;transition:color .16s" style-hover="color:#8FA412">Services</a>
-      <a href="#why" style="font:600 14px/1 'Archivo',sans-serif;letter-spacing:.01em;white-space:nowrap;transition:color .16s" style-hover="color:#8FA412">Why us</a>
-      <a href="#process" style="font:600 14px/1 'Archivo',sans-serif;letter-spacing:.01em;white-space:nowrap;transition:color .16s" style-hover="color:#8FA412">How it works</a>
-      <a href="#reviews" style="font:600 14px/1 'Archivo',sans-serif;letter-spacing:.01em;white-space:nowrap;transition:color .16s" style-hover="color:#8FA412">Reviews</a>
-      <a href="#faq" style="font:600 14px/1 'Archivo',sans-serif;letter-spacing:.01em;white-space:nowrap;transition:color .16s" style-hover="color:#8FA412">FAQs</a>
-    </nav>
-    <div style="display:flex;align-items:center;gap:14px;flex:0 0 auto">
-      <a href="{{ telHref }}" style="display:flex;flex-direction:column;gap:2px;padding:6px 4px">
-        <span style="font:500 10px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#8A8B84">Call the crew</span>
-        <span style="font:800 16px/1 'Archivo',sans-serif;color:#202020">{{ phone }}</span>
-      </a>
-      <button type="button" onClick="{{ goBook }}" data-magnet="1" style="display:inline-flex;align-items:center;gap:9px;background:#C1D72E;color:#1A1B18;border:none;border-radius:999px;padding:14px 22px;font:800 14px/1 'Archivo',sans-serif;white-space:nowrap;box-shadow:0 8px 18px rgba(193,215,46,.3);transition:transform .18s cubic-bezier(.2,.7,.3,1),box-shadow .18s ease,background .18s ease" style-hover="transform:translateY(-2px);box-shadow:0 14px 28px rgba(193,215,46,.42);background:#CBE23A">Book an inspection
-        <span style="font:700 15px/1 'Archivo',sans-serif">&#8594;</span>
-      </button>
-    </div>
+    <sc-if value="{{ wideNav }}" hint-placeholder-val="{{ true }}">
+      <nav style="display:flex;align-items:center;gap:clamp(14px,1.8vw,26px)">
+        <a href="#services" style="font:600 14px/1 'Archivo',sans-serif;letter-spacing:.01em;white-space:nowrap;transition:color .16s" style-hover="color:#8FA412">Services</a>
+        <a href="#why" style="font:600 14px/1 'Archivo',sans-serif;letter-spacing:.01em;white-space:nowrap;transition:color .16s" style-hover="color:#8FA412">Why us</a>
+        <a href="#process" style="font:600 14px/1 'Archivo',sans-serif;letter-spacing:.01em;white-space:nowrap;transition:color .16s" style-hover="color:#8FA412">How it works</a>
+        <a href="#reviews" style="font:600 14px/1 'Archivo',sans-serif;letter-spacing:.01em;white-space:nowrap;transition:color .16s" style-hover="color:#8FA412">Reviews</a>
+        <a href="#faq" style="font:600 14px/1 'Archivo',sans-serif;letter-spacing:.01em;white-space:nowrap;transition:color .16s" style-hover="color:#8FA412">FAQs</a>
+      </nav>
+    </sc-if>
+    <sc-if value="{{ wideNav }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;align-items:center;gap:clamp(10px,1.2vw,14px);flex:0 0 auto">
+        <a href="{{ telHref }}" style="display:flex;flex-direction:column;gap:2px;padding:6px 4px">
+          <span style="font:500 10px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#8A8B84">Call the crew</span>
+          <span style="font:800 clamp(14px,1.2vw,16px)/1 'Archivo',sans-serif;color:#202020">{{ phone }}</span>
+        </a>
+        <button type="button" onClick="{{ goBook }}" data-magnet="1" style="display:inline-flex;align-items:center;gap:9px;background:#C1D72E;color:#1A1B18;border:none;border-radius:999px;padding:14px clamp(16px,1.7vw,22px);font:800 14px/1 'Archivo',sans-serif;white-space:nowrap;box-shadow:0 8px 18px rgba(193,215,46,.3);transition:transform .18s cubic-bezier(.2,.7,.3,1),box-shadow .18s ease,background .18s ease" style-hover="transform:translateY(-2px);box-shadow:0 14px 28px rgba(193,215,46,.42);background:#CBE23A">Book an inspection
+          <span style="font:700 15px/1 'Archivo',sans-serif">&#8594;</span>
+        </button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ compactNav }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;align-items:center;gap:10px;flex:0 0 auto">
+        <a href="{{ telHref }}" aria-label="Call Upon The Roof" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:48px;height:48px;padding:0 16px;border-radius:999px;border:1px solid #DEDCD2;background:#FFFFFF;font:800 14px/1 'Archivo',sans-serif;color:#202020" style-hover="border-color:#C1D72E;color:#202020">
+          <span style="color:#8FA412;font-size:16px">&#9742;</span>Call
+        </a>
+        <button type="button" onClick="{{ toggleNav }}" aria-label="Menu" aria-expanded="{{ navOpen }}" style="width:48px;height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:14px;border:1px solid #DEDCD2;background:#FFFFFF">
+          <span style="display:block;width:20px;height:2px;border-radius:2px;background:#202020"></span>
+          <span style="display:block;width:20px;height:2px;border-radius:2px;background:#202020"></span>
+          <span style="display:block;width:14px;height:2px;border-radius:2px;background:#8FA412"></span>
+        </button>
+      </div>
+    </sc-if>
   </div>
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="border-top:1px solid #E7E5DC;background:rgba(247,246,241,.98);padding:16px clamp(16px,3.5vw,28px) 22px;max-height:calc(100vh - 68px);overflow-y:auto">
+      <nav style="display:grid;gap:2px;margin-bottom:16px">
+        <a href="#services" onClick="{{ closeNav }}" style="padding:14px 4px;border-bottom:1px solid #E7E5DC;font:700 17px/1 'Archivo',sans-serif">Services</a>
+        <a href="#why" onClick="{{ closeNav }}" style="padding:14px 4px;border-bottom:1px solid #E7E5DC;font:700 17px/1 'Archivo',sans-serif">Why us</a>
+        <a href="#process" onClick="{{ closeNav }}" style="padding:14px 4px;border-bottom:1px solid #E7E5DC;font:700 17px/1 'Archivo',sans-serif">How it works</a>
+        <a href="#reviews" onClick="{{ closeNav }}" style="padding:14px 4px;border-bottom:1px solid #E7E5DC;font:700 17px/1 'Archivo',sans-serif">Reviews</a>
+        <a href="#faq" onClick="{{ closeNav }}" style="padding:14px 4px;font:700 17px/1 'Archivo',sans-serif">FAQs</a>
+      </nav>
+      <div style="display:grid;gap:10px">
+        <button type="button" onClick="{{ goBookFromNav }}" style="display:flex;align-items:center;justify-content:center;gap:9px;background:#C1D72E;color:#1A1B18;border:none;border-radius:999px;padding:17px 22px;font:800 15px/1 'Archivo',sans-serif">Book an inspection
+          <span style="font:700 16px/1 'Archivo',sans-serif">&#8594;</span>
+        </button>
+        <a href="{{ telHref }}" style="display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid #DEDCD2;border-radius:999px;padding:16px 22px;font:700 15px/1 'Archivo',sans-serif;color:#202020" style-hover="border-color:#C1D72E;color:#202020">
+          <span style="color:#8FA412">&#9742;</span>{{ phone }}
+        </a>
+      </div>
+    </div>
+  </sc-if>
 </header>
 
-<section id="top" style="position:relative;background:#16181A;color:#FFFFFF;padding:196px 28px 96px;overflow:hidden">
+<section id="top" style="position:relative;background:#16181A;color:#FFFFFF;padding:clamp(112px,15vw,196px) clamp(18px,4vw,28px) clamp(60px,8vw,96px);overflow:hidden">
   <img src="img/hero-bg.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 78%" />
   <div style="position:absolute;inset:0;background:linear-gradient(90deg,#16181A 0%,rgba(22,24,26,.96) 34%,rgba(22,24,26,.78) 56%,rgba(22,24,26,.42) 80%,rgba(22,24,26,.3) 100%)"></div>
   <div style="position:absolute;top:-140px;right:-120px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(193,215,46,.22) 0%,rgba(193,215,46,0) 68%)"></div>
-  <div style="position:relative;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:56px;align-items:start">
+  <div style="position:relative;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:clamp(32px,4vw,56px);align-items:start">
 
     <div data-hero="1">
       <div style="display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(193,215,46,.45);background:rgba(193,215,46,.1);border-radius:999px;padding:8px 15px;margin-bottom:26px">
@@ -66,7 +101,7 @@ button{cursor:pointer}
         <span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;text-transform:uppercase;color:#D8E88A">Licensed roof plumbers · Perth metro</span>
       </div>
       <h1 style="margin:0 0 22px;font:900 clamp(44px,5.4vw,72px)/0.98 'Archivo',sans-serif;letter-spacing:-.03em">Your roof, done<br />properly the<br /><span style="color:#C1D72E">first time.</span></h1>
-      <p style="margin:0 0 30px;max-width:530px;font:400 19px/1.6 'Hanken Grotesk',sans-serif;color:rgba(255,255,255,.72)">Restorations, leak repairs, re-roofs and gutter work across the Perth metro. You get a written price that doesn't move once we start, a licensed roof plumber on site, and photos of the work so you can see what actually happened up there.</p>
+      <p style="margin:0 0 30px;max-width:530px;font:400 clamp(17px,1.6vw,19px)/1.6 'Hanken Grotesk',sans-serif;color:rgba(255,255,255,.72)">Restorations, leak repairs, re-roofs and gutter work across the Perth metro. You get a written price that doesn't move once we start, a licensed roof plumber on site, and photos of the work so you can see what actually happened up there.</p>
       <div style="display:flex;flex-wrap:wrap;gap:14px;margin-bottom:38px">
         <button type="button" onClick="{{ goBook }}" data-magnet="1" style="display:inline-flex;align-items:center;gap:10px;background:#C1D72E;color:#1A1B18;border:none;border-radius:999px;padding:18px 28px;font:800 16px/1 'Archivo',sans-serif;box-shadow:0 12px 30px rgba(193,215,46,.28);transition:transform .18s cubic-bezier(.2,.7,.3,1),box-shadow .18s ease,background .18s ease" style-hover="transform:translateY(-2px);box-shadow:0 18px 40px rgba(193,215,46,.45);background:#CBE23A">Book a free roof inspection
           <span style="font:700 17px/1 'Archivo',sans-serif">&#8594;</span>
@@ -97,7 +132,7 @@ button{cursor:pointer}
   </div>
 </section>
 
-<section style="background:#202020;color:rgba(255,255,255,.8);padding:22px 32px;border-top:1px solid rgba(255,255,255,.08)">
+<section style="background:#202020;color:rgba(255,255,255,.8);padding:20px clamp(18px,4vw,32px);border-top:1px solid rgba(255,255,255,.08)">
   <div style="max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px">
     <span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45)">Trusted across Perth since 2011</span>
     <div style="display:flex;flex-wrap:wrap;gap:28px">
@@ -109,13 +144,13 @@ button{cursor:pointer}
   </div>
 </section>
 
-<section id="services" style="padding:110px 32px">
+<section id="services" style="padding:clamp(64px,8vw,110px) clamp(18px,4vw,32px)">
   <div style="max-width:1240px;margin:0 auto">
     <div data-reveal="1" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:52px">
       <div style="max-width:640px">
         <span style="display:block;font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#8FA412;margin-bottom:16px">What we do</span>
         <h2 style="margin:0 0 16px;font:800 clamp(34px,4vw,50px)/1.06 'Archivo',sans-serif;letter-spacing:-.03em">Complete roof plumbing, start to finish</h2>
-        <p style="margin:0;font:400 18px/1.6 'Hanken Grotesk',sans-serif;color:#63645E">The same crew handles the lot, so you're not chasing subbies or waiting a fortnight for someone to come back with the right part.</p>
+        <p style="margin:0;font:400 clamp(16px,1.5vw,18px)/1.6 'Hanken Grotesk',sans-serif;color:#63645E">The same crew handles the lot, so you're not chasing subbies or waiting a fortnight for someone to come back with the right part.</p>
       </div>
       <button type="button" onClick="{{ goBook }}" style="display:inline-flex;align-items:center;gap:9px;background:transparent;border:1px solid #202020;border-radius:999px;padding:15px 24px;font:700 15px/1 'Archivo',sans-serif;transition:background .18s ease,color .18s ease,transform .18s ease" style-hover="background:#202020;color:#FFFFFF;transform:translateY(-2px)">Get a fixed quote
         <span style="font:700 16px/1 'Archivo',sans-serif">&#8594;</span>
@@ -186,8 +221,8 @@ button{cursor:pointer}
   </div>
 </section>
 
-<section id="why" style="background:#FFFFFF;border-top:1px solid #E7E5DC;border-bottom:1px solid #E7E5DC;padding:110px 32px">
-  <div style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:60px;align-items:center">
+<section id="why" style="background:#FFFFFF;border-top:1px solid #E7E5DC;border-bottom:1px solid #E7E5DC;padding:clamp(64px,8vw,110px) clamp(18px,4vw,32px)">
+  <div style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:clamp(34px,5vw,60px);align-items:center">
     <div data-reveal="1">
       <span style="display:block;font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#8FA412;margin-bottom:16px">Why Upon The Roof</span>
       <h2 style="margin:0 0 20px;font:800 clamp(32px,3.7vw,46px)/1.07 'Archivo',sans-serif;letter-spacing:-.03em">The quote you're given is the price you pay</h2>
@@ -245,12 +280,12 @@ button{cursor:pointer}
   </div>
 </section>
 
-<section id="process" style="padding:110px 32px">
+<section id="process" style="padding:clamp(64px,8vw,110px) clamp(18px,4vw,32px)">
   <div style="max-width:1240px;margin:0 auto">
     <div data-reveal="1" style="max-width:660px;margin-bottom:54px">
       <span style="display:block;font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#8FA412;margin-bottom:16px">How it works</span>
       <h2 style="margin:0 0 14px;font:800 clamp(34px,4vw,50px)/1.06 'Archivo',sans-serif;letter-spacing:-.03em">How a job actually runs</h2>
-      <p style="margin:0;font:400 18px/1.6 'Hanken Grotesk',sans-serif;color:#63645E">You'll know what's happening next at every stage, including what it costs before anyone starts.</p>
+      <p style="margin:0;font:400 clamp(16px,1.5vw,18px)/1.6 'Hanken Grotesk',sans-serif;color:#63645E">You'll know what's happening next at every stage, including what it costs before anyone starts.</p>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:20px">
       <div data-reveal="1" style="border-top:2px solid #C1D72E;padding-top:22px">
@@ -277,12 +312,12 @@ button{cursor:pointer}
   </div>
 </section>
 
-<section style="padding:0 32px 110px">
+<section style="padding:0 clamp(18px,4vw,32px) clamp(64px,8vw,110px)">
   <div style="max-width:1240px;margin:0 auto">
     <div data-reveal="1" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:26px">
-      <h2 style="margin:0;font:800 34px/1.1 'Archivo',sans-serif;letter-spacing:-.02em">Recent work around Perth</h2>
+      <h2 style="margin:0;font:800 clamp(26px,3.4vw,34px)/1.1 'Archivo',sans-serif;letter-spacing:-.02em">Recent work around Perth</h2>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,46%),1fr));gap:clamp(10px,1.6vw,16px)">
       <div data-reveal="1" style="position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:#E9E7DE;transition:transform .22s ease,box-shadow .22s ease" style-hover="transform:translateY(-4px);box-shadow:0 18px 36px rgba(32,32,32,.16)">
         <img src="img/p08.png" alt="Restored dark tile roof on a white rendered home in Doubleview" style="display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.3,1)" style-hover="transform:scale(1.05)" />
         <span style="position:absolute;bottom:14px;left:14px;font:500 10px/1.3 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#202020;background:rgba(255,255,255,.92);padding:7px 9px;border-radius:6px">restoration — Doubleview</span>
@@ -303,15 +338,15 @@ button{cursor:pointer}
   </div>
 </section>
 
-<section id="reviews" style="background:#FFFFFF;border-top:1px solid #E7E5DC;padding:110px 32px">
+<section id="reviews" style="background:#FFFFFF;border-top:1px solid #E7E5DC;padding:clamp(64px,8vw,110px) clamp(18px,4vw,32px)">
   <div style="max-width:1240px;margin:0 auto">
     <div data-reveal="1" style="max-width:660px;margin-bottom:48px">
       <span style="display:block;font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#8FA412;margin-bottom:16px">Reviews</span>
       <h2 style="margin:0 0 14px;font:800 clamp(34px,4vw,50px)/1.06 'Archivo',sans-serif;letter-spacing:-.03em">What Perth homeowners say</h2>
-      <p style="margin:0;font:400 18px/1.6 'Hanken Grotesk',sans-serif;color:#63645E">Every one of these is from the Google listing. Nico and Jazz get named in most of them, which tells you who actually turns up.</p>
+      <p style="margin:0;font:400 clamp(16px,1.5vw,18px)/1.6 'Hanken Grotesk',sans-serif;color:#63645E">Every one of these is from the Google listing. Nico and Jazz get named in most of them, which tells you who actually turns up.</p>
     </div>
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:26px;align-items:stretch">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:clamp(16px,2.2vw,26px);align-items:stretch">
       <div data-reveal="1" style="background:#F7F6F1;border:1px solid #E7E5DC;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:20px">
         <div>
           <span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;text-transform:uppercase;color:#8A8B84">Google rating</span>
@@ -646,7 +681,7 @@ button{cursor:pointer}
   </div>
 </section>
 
-<section id="faq" style="background:#FFFFFF;padding:0 32px 110px">
+<section id="faq" style="background:#FFFFFF;padding:0 clamp(18px,4vw,32px) clamp(64px,8vw,110px)">
   <div style="max-width:900px;margin:0 auto">
     <h2 data-reveal="1" style="margin:0 0 34px;font:800 clamp(28px,3.2vw,40px)/1.1 'Archivo',sans-serif;letter-spacing:-.03em">Questions we get asked</h2>
     <div style="display:grid;gap:12px">
@@ -686,13 +721,13 @@ button{cursor:pointer}
   </div>
 </section>
 
-<section style="background:#16181A;color:#FFFFFF;padding:96px 32px;position:relative;overflow:hidden">
+<section style="background:#16181A;color:#FFFFFF;padding:clamp(64px,8vw,96px) clamp(18px,4vw,32px);position:relative;overflow:hidden">
   <img src="img/cta-bg.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%" />
   <div style="position:absolute;inset:0;background:linear-gradient(90deg,#16181A 0%,rgba(22,24,26,.96) 38%,rgba(22,24,26,.8) 60%,rgba(22,24,26,.46) 84%,rgba(22,24,26,.34) 100%)"></div>
   <div data-reveal="1" style="position:relative;max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:40px">
     <div style="max-width:640px">
       <h2 style="margin:0 0 14px;font:900 clamp(32px,3.7vw,46px)/1.06 'Archivo',sans-serif;letter-spacing:-.03em">Get a fixed price on your roof this week</h2>
-      <p style="margin:0;font:400 18px/1.6 'Hanken Grotesk',sans-serif;color:rgba(255,255,255,.7)">The inspection is free and the written price lands within a day. If the answer's no, we won't ring you about it again.</p>
+      <p style="margin:0;font:400 clamp(16px,1.5vw,18px)/1.6 'Hanken Grotesk',sans-serif;color:rgba(255,255,255,.7)">The inspection is free and the written price lands within a day. If the answer's no, we won't ring you about it again.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:14px">
       <button type="button" onClick="{{ goBook }}" data-magnet="1" style="display:inline-flex;align-items:center;gap:10px;background:#C1D72E;color:#1A1B18;border:none;border-radius:999px;padding:18px 28px;font:800 16px/1 'Archivo',sans-serif;box-shadow:0 12px 30px rgba(193,215,46,.3);transition:transform .18s cubic-bezier(.2,.7,.3,1),box-shadow .18s ease,background .18s ease" style-hover="transform:translateY(-2px);box-shadow:0 18px 40px rgba(193,215,46,.45);background:#CBE23A">Book my inspection
@@ -705,9 +740,9 @@ button{cursor:pointer}
   </div>
 </section>
 
-<footer style="background:#0F1011;color:rgba(255,255,255,.62);padding:64px 32px 40px">
+<footer style="background:#0F1011;color:rgba(255,255,255,.62);padding:clamp(48px,6vw,64px) clamp(18px,4vw,32px) 40px">
   <div style="max-width:1240px;margin:0 auto">
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:40px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.1)">
+    <div style="display:grid;grid-template-columns:{{ footerCols }};gap:clamp(28px,3vw,40px);padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.1)">
       <div>
         <img src="uploads/logo.png" alt="Upon The Roof" style="height:34px;width:auto;display:block;margin-bottom:18px;filter:brightness(0) invert(1)" />
         <p style="margin:0 0 18px;max-width:320px;font:400 15px/1.6 'Hanken Grotesk',sans-serif">Roof plumbing for Perth homes: restorations, leak repairs, re-roofs, gutters and storm damage.</p>
@@ -748,7 +783,7 @@ button{cursor:pointer}
 </footer>
 
 <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
-  <div data-modalwrap="1" onClick="{{ backdropClose }}" style="position:fixed;inset:0;z-index:90;background:rgba(12,13,12,.74);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:24px">
+  <div data-modalwrap="1" onClick="{{ backdropClose }}" style="position:fixed;inset:0;z-index:90;background:rgba(12,13,12,.74);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vw,24px)">
     <div data-bookcard="1" role="dialog" aria-modal="true" style="position:relative;width:100%;max-width:560px;max-height:92vh;overflow-y:auto;border-radius:22px;box-shadow:0 40px 90px rgba(10,11,10,.5)">
       <button type="button" onClick="{{ closeBook }}" aria-label="Close" style="position:absolute;top:18px;right:18px;z-index:2;width:34px;height:34px;border-radius:50%;border:1px solid #E4E2D9;background:#FFFFFF;font:600 16px/1 'Archivo',sans-serif;color:#6B6C67;display:flex;align-items:center;justify-content:center;transition:background .16s ease,color .16s ease,transform .16s ease" style-hover="background:#202020;color:#FFFFFF;transform:rotate(90deg)">&#10005;</button>
       <dc-import name="BookingForm" phone="{{ phone }}" hint-size="100%,560px"></dc-import>
@@ -757,11 +792,11 @@ button{cursor:pointer}
 </sc-if>
 
 <sc-if value="{{ stickyCta }}" hint-placeholder-val="{{ false }}">
-  <div data-stickybar="1" style="position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(22,24,26,.96);backdrop-filter:blur(12px);border-top:1px solid rgba(193,215,46,.35);padding:12px 20px;display:flex;align-items:center;justify-content:center;gap:12px;transform:translateY(120%);transition:transform .35s cubic-bezier(.2,.7,.3,1)">
-    <a href="{{ telHref }}" style="display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.24);color:#FFFFFF;border-radius:999px;padding:13px 20px;font:700 14px/1 'Archivo',sans-serif" style-hover="background:rgba(255,255,255,.1);color:#FFFFFF">
+  <div data-stickybar="1" style="position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(22,24,26,.96);backdrop-filter:blur(12px);border-top:1px solid rgba(193,215,46,.35);padding:12px clamp(12px,3vw,20px) calc(12px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;transform:translateY(120%);transition:transform .35s cubic-bezier(.2,.7,.3,1)">
+    <a href="{{ telHref }}" style="display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.24);color:#FFFFFF;border-radius:999px;padding:14px 20px;font:700 14px/1 'Archivo',sans-serif;flex:1 1 140px;justify-content:center" style-hover="background:rgba(255,255,255,.1);color:#FFFFFF">
       <span style="color:#C1D72E">&#9742;</span>Call now
     </a>
-    <button type="button" onClick="{{ goBook }}" style="display:inline-flex;align-items:center;gap:9px;background:#C1D72E;color:#1A1B18;border:none;border-radius:999px;padding:13px 22px;font:800 14px/1 'Archivo',sans-serif">Book a free inspection <span>&#8594;</span></button>
+    <button type="button" onClick="{{ goBook }}" style="display:inline-flex;align-items:center;gap:9px;background:#C1D72E;color:#1A1B18;border:none;border-radius:999px;padding:14px 22px;font:800 14px/1 'Archivo',sans-serif;flex:1 1 170px;justify-content:center">Book a free inspection <span>&#8594;</span></button>
   </div>
 </sc-if>
 
@@ -769,14 +804,26 @@ button{cursor:pointer}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;phone&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;(08) 6555 0184&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contact&quot;},&quot;stickyCta&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Behaviour&quot;}}">
 class Component extends DCLogic {
-  state = { faq: 0, modal: false };
+  state = { faq: 0, modal: false, navOpen: false, vw: typeof window !== "undefined" ? window.innerWidth : 1440 };
 
   renderVals() {
     const phone = this.props.phone ?? "(08) 6555 0184";
+    const compact = this.state.vw < 1040;
     return {
       phone,
       telHref: "tel:" + phone.replace(/[^0-9+]/g, ""),
-      stickyCta: this.props.stickyCta ?? true,
+      footerCols: this.state.vw >= 1120 ? "repeat(4,minmax(0,1fr))" : this.state.vw >= 600 ? "repeat(2,minmax(0,1fr))" : "minmax(0,1fr)",
+      wideNav: !compact,
+      compactNav: compact,
+      navOpen: this.state.navOpen,
+      menuOpen: compact && this.state.navOpen,
+      toggleNav: () => this.setState({ navOpen: !this.state.navOpen }),
+      closeNav: () => this.setState({ navOpen: false }),
+      goBookFromNav: () => {
+        document.body.style.overflow = "hidden";
+        this.setState({ navOpen: false, modal: true });
+      },
+      stickyCta: (this.props.stickyCta ?? true) && compact,
       modalOpen: this.state.modal,
       faq0: this.state.faq === 0, faq1: this.state.faq === 1,
       faq2: this.state.faq === 2, faq3: this.state.faq === 3,
@@ -812,6 +859,18 @@ class Component extends DCLogic {
     };
     window.addEventListener("scroll", this.onScroll, { passive: true });
     this.onScroll();
+
+    this.onResize = () => {
+      if (this.rt) clearTimeout(this.rt);
+      this.rt = setTimeout(() => {
+        const w = window.innerWidth;
+        if (Math.abs(w - this.state.vw) > 1) {
+          this.setState({ vw: w, navOpen: w < 1040 ? this.state.navOpen : false });
+        }
+      }, 120);
+    };
+    window.addEventListener("resize", this.onResize);
+    window.addEventListener("orientationchange", this.onResize);
     this.onKey = (e) => { if (e.key === "Escape" && this.state.modal) this.closeModal(); };
     document.addEventListener("keydown", this.onKey);
 
@@ -878,6 +937,9 @@ class Component extends DCLogic {
 
   componentWillUnmount() {
     window.removeEventListener("scroll", this.onScroll);
+    window.removeEventListener("resize", this.onResize);
+    window.removeEventListener("orientationchange", this.onResize);
+    if (this.rt) clearTimeout(this.rt);
     document.removeEventListener("mousemove", this.onMove);
     document.removeEventListener("mouseout", this.onLeave);
     document.removeEventListener("keydown", this.onKey);

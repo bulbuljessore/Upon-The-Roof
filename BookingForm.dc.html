@@ -10,9 +10,9 @@
 <helmet>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
 </helmet>
-<div ref="{{ setRoot }}" style="background:#F7F6F1;border-radius:22px;padding:28px;color:#202020">
+<div ref="{{ setRoot }}" style="background:#F7F6F1;border-radius:22px;padding:clamp(20px,4vw,28px);color:#202020">
   <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:6px;padding-right:36px">
-    <h2 style="margin:0;font:800 24px/1.15 'Archivo',sans-serif;letter-spacing:-.02em">Book a free inspection</h2>
+    <h2 style="margin:0;font:800 clamp(20px,4.6vw,24px)/1.15 'Archivo',sans-serif;letter-spacing:-.02em">Book a free inspection</h2>
     <span style="flex:0 0 auto;font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#8A8B84;padding-top:6px">{{ stepLabel }}</span>
   </div>
   <p style="margin:0 0 18px;font:400 14px/1.5 'Hanken Grotesk',sans-serif;color:#6B6C67">Takes about 40 seconds. We'll ring you back to confirm a time, and that's the end of it if you decide not to go ahead.</p>
@@ -83,7 +83,7 @@
     <sc-if value="{{ isStep4 }}" hint-placeholder-val="{{ false }}">
       <div>
         <p style="margin:0 0 14px;font:700 16px/1.3 'Archivo',sans-serif">Where's the property?</p>
-        <div style="display:grid;grid-template-columns:1.4fr .8fr;gap:12px;margin-bottom:16px">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;margin-bottom:16px">
           <label style="display:flex;flex-direction:column;gap:7px">
             <span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#8A8B84">Suburb</span>
             <input name="suburb" placeholder="e.g. Tapping" onChange="{{ onField }}" style="width:100%;padding:14px;border:1px solid #E4E2D9;border-radius:12px;background:#FFFFFF;font:400 15px/1.2 'Hanken Grotesk',sans-serif;color:#202020;outline:none;transition:border-color .16s ease,box-shadow .16s ease" style-focus="border-color:#C1D72E;box-shadow:0 0 0 4px rgba(193,215,46,.2)" />
